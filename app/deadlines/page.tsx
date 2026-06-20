@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: "MTD for Income Tax quarterly update deadlines",
   description:
     "Every Making Tax Digital for Income Tax quarterly update deadline: standard quarters end 5 July, 5 October, 5 January, 5 April; updates due 7 August, 7 November, 7 February, 7 May. Plus the 31 January final declaration. Not tax advice.",
+  alternates: { canonical: "/deadlines" },
 };
 
 const FAQ = [

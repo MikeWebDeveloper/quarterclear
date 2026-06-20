@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "MTD for Income Tax: do you need to comply, and when? — QuarterClear",
   description:
     "Free checker for UK Making Tax Digital for Income Tax. From 6 April 2026, sole traders and landlords with qualifying income over £50,000 must keep digital records and send quarterly updates. Check your dates. Not tax advice.",
+  alternates: { canonical: "/" },
 };
 
 const FAQ = [

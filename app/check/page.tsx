@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Do I need MTD for Income Tax? Free checker",
   description:
     "Enter your gross self-employment and property income to see if and when you must use Making Tax Digital for Income Tax — with your quarterly deadlines. Sourced to GOV.UK. Not tax advice.",
+  alternates: { canonical: "/check" },
 };
 
 const FAQ = [
