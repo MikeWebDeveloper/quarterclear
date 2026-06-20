@@ -1,0 +1,26 @@
+{
+  "name": "quarterclear",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuarterClear — a free, honest tool for UK Making Tax Digital (MTD) for Income Tax: check if and when you must comply, and generate your quarterly update deadline schedule. All logic pure + tested, every date/threshold sourced to GOV.UK. Not tax advice.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "next": "^16.2.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
