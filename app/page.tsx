@@ -6,6 +6,7 @@ import { SITE, BUILD_TODAY } from "@/lib/site";
 import { SOURCES, MANDATION_PHASES } from "@/data/mtd";
 import { faqJsonLd, checkerJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { formatLongDate } from "@/lib/mtdEngine";
+import { CheckIcon, InfoIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax: do you need to comply, and when? — QuarterClear",
@@ -48,61 +49,106 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd(FAQ)) }}
       />
 
-      <h1>Making Tax Digital for Income Tax, made clear</h1>
-      <p className="lead">
-        From <strong>6 April 2026</strong>, many UK sole traders and landlords
-        must keep digital records and send HMRC{" "}
-        <strong>quarterly updates</strong>. Check whether it applies to you, and
-        when — free, and with every fact sourced to GOV.UK.
-      </p>
+      <section className="hero">
+        <span className="kicker">Making Tax Digital · Income Tax</span>
+        <h1>Making Tax Digital for Income Tax, made clear</h1>
+        <p className="lead">
+          From <strong>6 April 2026</strong>, many UK sole traders and landlords
+          must keep digital records and send HMRC{" "}
+          <strong>quarterly updates</strong>. Check whether it applies to you,
+          and when — free, and with every fact sourced to GOV.UK.
+        </p>
+        <ul className="trust-strip">
+          <li>
+            <CheckIcon /> Every date &amp; threshold sourced to GOV.UK
+          </li>
+          <li>
+            <CheckIcon /> No sign-up, no data leaves your browser
+          </li>
+          <li>
+            <CheckIcon /> Free — and never steers you to a product
+          </li>
+        </ul>
+      </section>
 
       <div className="notice">
-        This is general information, <strong>not tax advice</strong>. Rules and
-        dates can change — always confirm on GOV.UK or with a qualified adviser.
+        <InfoIcon />
+        <span>
+          This is general information, <strong>not tax advice</strong>. Rules
+          and dates can change — always confirm on GOV.UK or with a qualified
+          adviser.
+        </span>
       </div>
 
-      <h2>Do you need MTD for Income Tax?</h2>
-      <MtdChecker today={BUILD_TODAY} />
+      <section className="section">
+        <h2>Do you need MTD for Income Tax?</h2>
+        <MtdChecker today={BUILD_TODAY} />
+      </section>
 
       {/* Static, crawlable summary of the rules (works with no JavaScript). */}
-      <h2>The thresholds and start dates</h2>
-      <ul className="facts">
-        {MANDATION_PHASES.map((p) => (
-          <li key={p.qualifyingIncomeOver}>
-            <strong>Over £{p.qualifyingIncomeOver.toLocaleString("en-GB")}</strong>
-            joins from <strong>{formatLongDate(p.mandatedFrom)}</strong> (the{" "}
-            {p.firstTaxYearLabel} tax year), tested against your{" "}
-            {p.assessedFromTaxYear} Self Assessment return.
+      <section className="section">
+        <h2>The thresholds and start dates</h2>
+        <ul className="facts">
+          {MANDATION_PHASES.map((p) => (
+            <li key={p.qualifyingIncomeOver}>
+              <span className="fact-key">
+                Over £{p.qualifyingIncomeOver.toLocaleString("en-GB")}
+              </span>
+              <span>
+                joins from <strong>{formatLongDate(p.mandatedFrom)}</strong> (the{" "}
+                {p.firstTaxYearLabel} tax year), tested against your{" "}
+                {p.assessedFromTaxYear} Self Assessment return.
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">
+          Qualifying income is your combined gross income from self-employment
+          and property (before expenses). Source:{" "}
+          <a href={SOURCES.eligibility} rel="nofollow">
+            GOV.UK — check if you need MTD for Income Tax
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="section">
+        <h2>What you have to do each year</h2>
+        <p>
+          Keep digital records, send <strong>four quarterly updates</strong>{" "}
+          (cumulative summaries of income and expenses, not separate tax
+          returns), then a <strong>final declaration</strong> that replaces the
+          old Self Assessment return.
+        </p>
+        <ul className="cards">
+          <li className="card">
+            <Link href="/check">Check if it applies to you</Link>
+            <p>
+              Enter your gross income and get a clear yes / no / when, with your
+              dates.
+            </p>
           </li>
-        ))}
-      </ul>
-      <p className="muted small">
-        Qualifying income is your combined gross income from self-employment and
-        property (before expenses). Source:{" "}
-        <a href={SOURCES.eligibility} rel="nofollow">
-          GOV.UK — check if you need MTD for Income Tax
-        </a>
-        .
-      </p>
+          <li className="card">
+            <Link href="/deadlines">See the quarterly deadlines</Link>
+            <p>
+              The four update deadlines and the final declaration, year by year,
+              on a clear timeline.
+            </p>
+          </li>
+        </ul>
+      </section>
 
-      <h2>What you have to do each year</h2>
-      <p>
-        Keep digital records, send <strong>four quarterly updates</strong>{" "}
-        (cumulative summaries of income and expenses, not separate tax returns),
-        then a <strong>final declaration</strong> that replaces the old Self
-        Assessment return.{" "}
-        <Link href="/deadlines">See the exact quarterly deadlines →</Link>
-      </p>
-
-      <h2>Common questions</h2>
-      <dl>
-        {FAQ.map((f) => (
-          <div key={f.q} style={{ marginBottom: "0.75rem" }}>
-            <dt style={{ fontWeight: 600 }}>{f.q}</dt>
-            <dd style={{ margin: "0.2rem 0 0", color: "var(--muted)" }}>{f.a}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="section">
+        <h2>Common questions</h2>
+        <div className="faq">
+          {FAQ.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>{f.q}</summary>
+              <p className="faq-a">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <WaitlistCta />
 

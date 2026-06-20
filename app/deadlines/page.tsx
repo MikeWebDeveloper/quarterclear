@@ -10,6 +10,8 @@ import {
   breadcrumbJsonLd,
   jsonLdScript,
 } from "@/lib/jsonld";
+import QuarterTimeline from "@/components/QuarterTimeline";
+import { InfoIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax quarterly update deadlines",
@@ -71,82 +73,103 @@ export default function DeadlinesPage() {
       />
 
       <p className="crumbs">
-        <Link href="/">Home</Link> › Deadlines
+        <Link href="/">Home</Link> <span aria-hidden="true">›</span> Deadlines
       </p>
-      <h1>MTD for Income Tax quarterly deadlines</h1>
-      <p className="lead">
-        Four cumulative quarterly updates a year, each due one month after the
-        period ends, then a final declaration by 31 January. Pick a year below,
-        or read the full schedule.
-      </p>
+      <section className="hero">
+        <span className="kicker">Quarterly update deadlines</span>
+        <h1>MTD for Income Tax quarterly deadlines</h1>
+        <p className="lead">
+          Four cumulative quarterly updates a year, each due one month after the
+          period ends, then a final declaration by 31 January. Pick a year
+          below, or read the full schedule.
+        </p>
+      </section>
 
       <div className="notice">
-        General information, <strong>not tax advice</strong>. There are no late-
-        submission penalty points for quarterly updates in the first
-        (2026&nbsp;to&nbsp;2027) tax year, but the deadlines still apply — see{" "}
-        <a href={SOURCES.penalties} rel="nofollow">
-          GOV.UK penalties guidance
-        </a>
-        .
+        <InfoIcon />
+        <span>
+          General information, <strong>not tax advice</strong>. There are no
+          late-submission penalty points for quarterly updates in the first
+          (2026&nbsp;to&nbsp;2027) tax year, but the deadlines still apply — see{" "}
+          <a href={SOURCES.penalties} rel="nofollow">
+            GOV.UK penalties guidance
+          </a>
+          .
+        </span>
       </div>
 
-      <ScheduleExplorer taxYears={SCHEDULE_TAX_YEARS} />
+      <section className="section">
+        <ScheduleExplorer taxYears={SCHEDULE_TAX_YEARS} />
+      </section>
 
       {/* Static, fully crawlable schedules for every covered tax year. */}
-      <h2>Full schedule (standard quarters)</h2>
-      {SCHEDULE_TAX_YEARS.map((year) => {
-        const s = generateSchedule(year, "standard");
-        return (
-          <div key={year}>
-            <h3>Tax year {s.taxYearLabel}</h3>
-            <table className="sched">
-              <thead>
-                <tr>
-                  <th>Quarter</th>
-                  <th>Period covered</th>
-                  <th>Update deadline</th>
-                </tr>
-              </thead>
-              <tbody>
-                {s.quarters.map((q) => (
-                  <tr key={q.q}>
-                    <td>Q{q.q}</td>
-                    <td>
-                      {formatLongDate(q.periodStart)} –{" "}
-                      {formatLongDate(q.periodEnd)}
-                    </td>
-                    <td>{formatLongDate(q.deadline)}</td>
-                  </tr>
-                ))}
-                <tr className="final-row">
-                  <td>Final</td>
-                  <td>{s.finalDeclaration.label}</td>
-                  <td>{formatLongDate(s.finalDeclaration.deadline)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        );
-      })}
+      <section className="section">
+        <h2>Full schedule (standard quarters)</h2>
+        {SCHEDULE_TAX_YEARS.map((year) => {
+          const s = generateSchedule(year, "standard");
+          return (
+            <div key={year} className="section">
+              <h3>Tax year {s.taxYearLabel}</h3>
+              <QuarterTimeline schedule={s} />
+              <div className="table-wrap">
+                <table className="sched">
+                  <thead>
+                    <tr>
+                      <th>Quarter</th>
+                      <th>Period covered</th>
+                      <th>Update deadline</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.quarters.map((q) => (
+                      <tr key={q.q}>
+                        <td>Q{q.q}</td>
+                        <td>
+                          {formatLongDate(q.periodStart)} –{" "}
+                          {formatLongDate(q.periodEnd)}
+                        </td>
+                        <td className="deadline-cell">
+                          {formatLongDate(q.deadline)}
+                        </td>
+                      </tr>
+                    ))}
+                    <tr className="final-row">
+                      <td>Final</td>
+                      <td>{s.finalDeclaration.label}</td>
+                      <td className="deadline-cell">
+                        {formatLongDate(s.finalDeclaration.deadline)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })}
+      </section>
 
-      <h2>How to find your deadlines</h2>
-      <ol>
-        {HOWTO.map((s) => (
-          <li key={s.name}>
-            <strong>{s.name}.</strong> {s.text}
-          </li>
-        ))}
-      </ol>
+      <section className="section">
+        <h2>How to find your deadlines</h2>
+        <ol className="steps">
+          {HOWTO.map((s) => (
+            <li key={s.name}>
+              <strong>{s.name}.</strong> {s.text}
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <h2>Common questions</h2>
-      <dl>
-        {FAQ.map((f) => (
-          <div key={f.q} style={{ marginBottom: "0.75rem" }}>
-            <dt style={{ fontWeight: 600 }}>{f.q}</dt>
-            <dd style={{ margin: "0.2rem 0 0", color: "var(--muted)" }}>{f.a}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="section">
+        <h2>Common questions</h2>
+        <div className="faq">
+          {FAQ.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>{f.q}</summary>
+              <p className="faq-a">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <p className="source">
         Source:{" "}

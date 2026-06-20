@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { generateSchedule, formatLongDate } from "@/lib/mtdEngine";
 import type { QuarterType } from "@/data/mtd";
+import QuarterTimeline from "@/components/QuarterTimeline";
 
 /** Interactive schedule explorer: pick a tax year and standard vs calendar
  *  quarters, see the period ends and filing deadlines. Pure client compute over
@@ -53,31 +54,37 @@ export default function ScheduleExplorer({
         </p>
       </div>
 
-      <table className="sched">
-        <thead>
-          <tr>
-            <th>Quarter</th>
-            <th>Period covered</th>
-            <th>Update deadline</th>
-          </tr>
-        </thead>
-        <tbody>
-          {schedule.quarters.map((q) => (
-            <tr key={q.q}>
-              <td>Q{q.q}</td>
-              <td>
-                {formatLongDate(q.periodStart)} – {formatLongDate(q.periodEnd)}
-              </td>
-              <td>{formatLongDate(q.deadline)}</td>
+      <QuarterTimeline schedule={schedule} />
+
+      <div className="table-wrap">
+        <table className="sched">
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th>Period covered</th>
+              <th>Update deadline</th>
             </tr>
-          ))}
-          <tr className="final-row">
-            <td>Final</td>
-            <td>{schedule.finalDeclaration.label}</td>
-            <td>{formatLongDate(schedule.finalDeclaration.deadline)}</td>
-          </tr>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {schedule.quarters.map((q) => (
+              <tr key={q.q}>
+                <td>Q{q.q}</td>
+                <td>
+                  {formatLongDate(q.periodStart)} – {formatLongDate(q.periodEnd)}
+                </td>
+                <td className="deadline-cell">{formatLongDate(q.deadline)}</td>
+              </tr>
+            ))}
+            <tr className="final-row">
+              <td>Final</td>
+              <td>{schedule.finalDeclaration.label}</td>
+              <td className="deadline-cell">
+                {formatLongDate(schedule.finalDeclaration.deadline)}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -13,6 +13,34 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
 };
 
+/** QuarterClear mark: a ring divided into four quarters, the first filled —
+ *  a calm "quarterly cycle / made clear" glyph. Distinct from any HMRC mark. */
+function BrandMark() {
+  return (
+    <svg
+      width="30"
+      height="30"
+      viewBox="0 0 32 32"
+      fill="none"
+      role="img"
+      aria-hidden="true"
+    >
+      <circle cx="16" cy="16" r="14" fill="#eef3f9" />
+      <path d="M16 16 L16 2 A14 14 0 0 1 30 16 Z" fill="#0f7d74" />
+      <circle
+        cx="16"
+        cy="16"
+        r="14"
+        stroke="#1f3a5f"
+        strokeWidth="2"
+        fill="none"
+      />
+      <path d="M16 2 V30 M2 16 H30" stroke="#1f3a5f" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="3" fill="#fbfcfd" stroke="#1f3a5f" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -26,25 +54,57 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
         />
         <header className="site-header">
-          <Link href="/" className="brand">
-            {SITE.name}
-          </Link>
-          <span className="brand-tag">{SITE.tagline}</span>
-          <nav className="site-nav">
-            <Link href="/check">Check</Link>
-            <Link href="/deadlines">Deadlines</Link>
-          </nav>
+          <div className="site-header-inner">
+            <Link href="/" className="brand" aria-label={`${SITE.name} home`}>
+              <span className="brand-mark" aria-hidden="true">
+                <BrandMark />
+              </span>
+              {SITE.name}
+            </Link>
+            <span className="brand-tag">{SITE.tagline}</span>
+            <nav className="site-nav" aria-label="Primary">
+              <Link href="/check" className="nav-cta">
+                Check
+              </Link>
+              <Link href="/deadlines">Deadlines</Link>
+            </nav>
+          </div>
         </header>
         <main className="container">{children}</main>
         <footer className="site-footer">
-          <p>
-            <strong>Not tax advice.</strong> {SITE.name} provides general
-            information about UK Making Tax Digital for Income Tax, based on
-            published GOV.UK guidance. It does not give tax, legal or financial
-            advice and does not recommend any course of action. Rules and dates
-            can change — always check GOV.UK or a qualified adviser for your
-            situation. We do not collect your email or any data.
-          </p>
+          <div className="site-footer-inner">
+            <div>
+              <span className="footer-brand">
+                <span className="brand-mark" aria-hidden="true">
+                  <BrandMark />
+                </span>
+                {SITE.name}
+              </span>
+              <div className="footer-caveat">
+                <strong>Not tax advice.</strong> {SITE.name} provides general
+                information about UK Making Tax Digital for Income Tax, based on
+                published GOV.UK guidance. It does not give tax, legal or
+                financial advice and does not recommend any course of action.
+                Rules and dates can change — always check GOV.UK or a qualified
+                adviser for your situation. We do not collect your email or any
+                data.
+              </div>
+              <p className="footer-meta">
+                A project of The Company. Not affiliated with HMRC or GOV.UK.
+              </p>
+            </div>
+            <nav className="footer-links" aria-label="Footer">
+              <Link href="/">Home</Link>
+              <Link href="/check">Check if you need MTD</Link>
+              <Link href="/deadlines">Quarterly deadlines</Link>
+              <a
+                href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax"
+                rel="nofollow noopener"
+              >
+                GOV.UK guidance
+              </a>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

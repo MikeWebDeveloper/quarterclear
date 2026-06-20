@@ -9,6 +9,12 @@ import {
   type CheckResult,
 } from "@/lib/mtdEngine";
 import { SOURCES } from "@/data/mtd";
+import {
+  CheckBadgeIcon,
+  ClockIcon,
+  MinusBadgeIcon,
+} from "@/components/icons";
+import QuarterTimeline from "@/components/QuarterTimeline";
 
 /** Interactive "do I need MTD for Income Tax?" checker. Runs entirely in the
  *  browser over the offline ruleset — no network call, no data leaves the page.
@@ -37,94 +43,132 @@ export default function MtdChecker({ today }: { today: string }) {
         )
       : null;
 
+  const statusClass = result
+    ? result.status === "mandated"
+      ? "is-mandated"
+      : result.status === "upcoming"
+        ? "is-upcoming"
+        : "is-not-required"
+    : "";
+
+  const StatusIcon =
+    result?.status === "mandated"
+      ? CheckBadgeIcon
+      : result?.status === "upcoming"
+        ? ClockIcon
+        : MinusBadgeIcon;
+
   return (
     <div className="calc" aria-live="polite">
-      <div className="field">
-        <label className="calc-label" htmlFor="income">
-          Combined gross income from self-employment and property (per year)
-        </label>
-        <div className="input-row">
-          <span className="prefix">£</span>
-          <input
-            id="income"
-            inputMode="numeric"
-            placeholder="e.g. 55000"
-            value={income}
-            onChange={(e) => setIncome(e.target.value)}
-            aria-describedby="income-help"
-          />
+      <div className="calc-grid">
+        <div className="field">
+          <label className="calc-label" htmlFor="income">
+            Combined gross income from self-employment and property
+          </label>
+          <div className="input-row">
+            <span className="prefix">£</span>
+            <input
+              id="income"
+              inputMode="numeric"
+              placeholder="e.g. 55000"
+              value={income}
+              onChange={(e) => setIncome(e.target.value)}
+              aria-describedby="income-help"
+            />
+          </div>
+          <p id="income-help" className="muted small">
+            Gross income (turnover before expenses), per year — not profit.
+          </p>
         </div>
-        <p id="income-help" className="muted small">
-          Use gross income (turnover before expenses), not profit.
-        </p>
+
+        <div className="field">
+          <label className="calc-label" htmlFor="type">
+            Type of income
+          </label>
+          <select
+            id="type"
+            value={type}
+            onChange={(e) => setType(e.target.value as BusinessType)}
+          >
+            <option value="both">Both self-employment and property</option>
+            <option value="self-employment">Self-employment only</option>
+            <option value="property">Property (landlord) only</option>
+          </select>
+        </div>
       </div>
 
-      <div className="field">
-        <label className="calc-label" htmlFor="type">
-          Type of income
-        </label>
-        <select
-          id="type"
-          value={type}
-          onChange={(e) => setType(e.target.value as BusinessType)}
-        >
-          <option value="both">Both self-employment and property</option>
-          <option value="self-employment">Self-employment only</option>
-          <option value="property">Property (landlord) only</option>
-        </select>
+      <div className="btn-row">
+        <button type="button" className="btn" onClick={onCheck}>
+          Check my dates
+        </button>
       </div>
-
-      <button type="button" className="btn" onClick={onCheck}>
-        Check
-      </button>
 
       {touched && !result && (
-        <p className="calc-answer calc-warn">
+        <p className="calc-warn">
           Enter a valid income amount (a number, £0 or more).
         </p>
       )}
 
       {result && (
-        <div
-          className={
-            "calc-answer " +
-            (result.status === "not-required" ? "" : "calc-answer-active")
-          }
-        >
-          <p className="calc-headline">{result.headline}</p>
-          <p className="calc-detail">{result.detail}</p>
+        <div className={"calc-answer " + statusClass} role="status">
+          <div className="result-head">
+            <span className="result-badge" aria-hidden="true">
+              <StatusIcon />
+            </span>
+            <div className="result-text">
+              <p className="calc-headline">{result.headline}</p>
+              <p className="calc-detail">{result.detail}</p>
+            </div>
+          </div>
+
+          {result.phase && (
+            <div className="result-meta">
+              <span className="chip">
+                Start <span className="num">{formatLongDate(result.phase.mandatedFrom)}</span>
+              </span>
+              <span className="chip">4 quarterly updates / year</span>
+              <span className="chip">Then a final declaration</span>
+            </div>
+          )}
 
           {schedule && (
             <>
               <h3 className="mini-h">
                 Your standard quarterly deadlines ({schedule.taxYearLabel})
               </h3>
-              <table className="sched">
-                <thead>
-                  <tr>
-                    <th>Quarter</th>
-                    <th>Period</th>
-                    <th>Update deadline</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {schedule.quarters.map((q) => (
-                    <tr key={q.q}>
-                      <td>Q{q.q}</td>
-                      <td>
-                        {formatLongDate(q.periodStart)} –{" "}
-                        {formatLongDate(q.periodEnd)}
-                      </td>
-                      <td>{formatLongDate(q.deadline)}</td>
+              <QuarterTimeline schedule={schedule} />
+              <div className="table-wrap">
+                <table className="sched">
+                  <thead>
+                    <tr>
+                      <th>Quarter</th>
+                      <th>Period</th>
+                      <th>Update deadline</th>
                     </tr>
-                  ))}
-                  <tr className="final-row">
-                    <td>Final</td>
-                    <td>{schedule.finalDeclaration.label}</td>
-                    <td>{formatLongDate(schedule.finalDeclaration.deadline)}</td>
-                  </tr>
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {schedule.quarters.map((q) => (
+                      <tr key={q.q}>
+                        <td>Q{q.q}</td>
+                        <td>
+                          {formatLongDate(q.periodStart)} –{" "}
+                          {formatLongDate(q.periodEnd)}
+                        </td>
+                        <td className="deadline-cell">
+                          {formatLongDate(q.deadline)}
+                        </td>
+                      </tr>
+                    ))}
+                    <tr className="final-row">
+                      <td>Final</td>
+                      <td>{schedule.finalDeclaration.label}</td>
+                      <td className="deadline-cell">
+                        {formatLongDate(schedule.finalDeclaration.deadline)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <p className="muted small">
                 Quarterly updates are cumulative summaries (tax-year-to-date),
                 not separate tax returns.
