@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
+import { VERIFIED_AT } from "@/data/mtd";
 
 // Static sitemap over the three stable, indexed routes (CLAUDE.md §7).
 // URLs are built on the canonical origin (NEXT_PUBLIC_SITE_URL, with a
 // placeholder fallback) so they become correct the moment Mike sets the domain.
-// lastModified is a build-time stamp; changeFrequency/priority reflect how
-// often each page's sourced facts actually move.
+// lastModified is anchored to the REAL GOV.UK verify-date (data/mtd.ts
+// VERIFIED_AT), never the build clock — so it only moves when the sourced facts
+// are actually re-verified, and matches the dateModified in the JSON-LD.
+// (Inaccurate lastmod makes Google distrust the whole sitemap.)
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = VERIFIED_AT;
   return [
     {
       url: absoluteUrl("/"),

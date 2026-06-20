@@ -986,6 +986,34 @@ p {
   cursor: not-allowed;
 }
 
+/* --------------------------------------------------- verified / freshness */
+
+.verified-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  color: var(--muted);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-line);
+  border-radius: 10px;
+  padding: var(--s-2) var(--s-3);
+  margin: var(--s-3) 0;
+  line-height: 1.5;
+}
+.verified-note svg {
+  color: var(--ok);
+  flex: none;
+  margin-top: 2px;
+}
+.verified-note time {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.verified-note a {
+  color: var(--brand-600);
+}
+
 /* --------------------------------------------------------------- sources */
 
 .source {

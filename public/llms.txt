@@ -1,0 +1,59 @@
+# QuarterClear
+
+> Free, honest tool for UK Making Tax Digital (MTD) for Income Tax. It answers
+> two questions — "do I need to comply, and when?" and "what are my quarterly
+> update deadlines?" — with every threshold and date restated from published
+> GOV.UK guidance. A project of The Company.
+
+Not tax advice. QuarterClear gives general information based on GOV.UK guidance;
+it is not tax, legal or financial advice and recommends no product or course of
+action. Not affiliated with HMRC or GOV.UK. No email or personal data is
+collected; the checker runs entirely in your browser.
+
+Last verified against GOV.UK: 2026-06-20.
+
+## What MTD for Income Tax is
+
+HMRC's requirement for sole traders and landlords to keep digital records and
+send HMRC four cumulative quarterly updates of income and expenses using
+compatible software, then a final declaration that replaces the old Self
+Assessment return. Qualifying income is combined gross income (turnover before
+expenses) from self-employment and property, tested by HMRC against a previous
+tax year's Self Assessment return.
+
+## Thresholds and start dates (sourced to GOV.UK)
+
+- Qualifying income over £50,000: mandated from 6 April 2026 (the 2026 to 2027
+  tax year), tested against the 2024 to 2025 Self Assessment return.
+- Qualifying income over £30,000: mandated from 6 April 2027 (the 2027 to 2028
+  tax year), tested against the 2025 to 2026 Self Assessment return.
+- Qualifying income over £20,000: mandated from 6 April 2028 (the 2028 to 2029
+  tax year), tested against the 2026 to 2027 Self Assessment return.
+- £20,000 is the lowest threshold currently in the published timetable. Below
+  it there is, as of the verify-date above, no announced mandation date —
+  QuarterClear says so rather than inventing one.
+
+## Quarterly update deadlines (sourced to GOV.UK)
+
+Standard (tax-year aligned) update periods end 5 July, 5 October, 5 January and
+5 April. Updates are due one month after each period end: 7 August, 7 November,
+7 February and 7 May. Calendar (month-aligned) periods are an option with the
+SAME filing deadlines. Each quarterly update is cumulative from the start of the
+tax year, not a separate tax return. The final declaration (your tax return) is
+due by 31 January after the tax year ends.
+
+## Pages
+
+- [Home — do you need MTD, and when?](/): explainer, thresholds, the checker.
+- [Check](/check): enter gross income for a clear yes / no / when plus your dates.
+- [Deadlines](/deadlines): the full year-by-year quarterly + final-declaration schedule.
+
+## Sources (GOV.UK)
+
+- Check if you need MTD for Income Tax: https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax
+- Send quarterly updates: https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates
+- MTD for ITSA policy paper: https://www.gov.uk/government/publications/extension-of-making-tax-digital-for-income-tax-self-assessment-to-sole-traders-and-landlords/making-tax-digital-for-income-tax-self-assessment-for-sole-traders-and-landlords
+- Penalties for MTD for Income Tax: https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax
+
+Relative links above resolve against the live site origin. Always confirm your
+own situation on GOV.UK or with a qualified adviser.

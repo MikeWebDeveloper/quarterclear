@@ -12,6 +12,7 @@ import {
 } from "@/lib/jsonld";
 import QuarterTimeline from "@/components/QuarterTimeline";
 import { InfoIcon } from "@/components/icons";
+import VerifiedNote from "@/components/VerifiedNote";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax quarterly update deadlines",
@@ -101,6 +102,7 @@ export default function DeadlinesPage() {
 
       <section className="section">
         <ScheduleExplorer taxYears={SCHEDULE_TAX_YEARS} />
+        <VerifiedNote source={SOURCES.quarterlyUpdates} />
       </section>
 
       {/* Static, fully crawlable schedules for every covered tax year. */}

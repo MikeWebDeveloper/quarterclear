@@ -7,6 +7,7 @@ import { SOURCES, MANDATION_PHASES } from "@/data/mtd";
 import { faqJsonLd, checkerJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { formatLongDate } from "@/lib/mtdEngine";
 import { CheckIcon, InfoIcon } from "@/components/icons";
+import VerifiedNote from "@/components/VerifiedNote";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax: do you need to comply, and when? — QuarterClear",
@@ -89,6 +90,7 @@ export default function HomePage() {
       {/* Static, crawlable summary of the rules (works with no JavaScript). */}
       <section className="section">
         <h2>The thresholds and start dates</h2>
+        <VerifiedNote />
         <ul className="facts">
           {MANDATION_PHASES.map((p) => (
             <li key={p.qualifyingIncomeOver}>
