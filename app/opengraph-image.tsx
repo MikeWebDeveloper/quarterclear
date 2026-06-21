@@ -16,11 +16,11 @@ export const contentType = "image/png";
 function BrandMark() {
   return (
     <svg width="132" height="132" viewBox="0 0 32 32" fill="none">
-      <circle cx="16" cy="16" r="14" fill="#eef3f9" />
-      <path d="M16 16 L16 2 A14 14 0 0 1 30 16 Z" fill="#0f7d74" />
-      <circle cx="16" cy="16" r="14" stroke="#1f3a5f" strokeWidth="2" fill="none" />
-      <path d="M16 2 V30 M2 16 H30" stroke="#1f3a5f" strokeWidth="1.5" />
-      <circle cx="16" cy="16" r="3" fill="#fbfcfd" stroke="#1f3a5f" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="14" fill="#eef7f2" />
+      <path d="M16 16 L16 2 A14 14 0 0 1 30 16 Z" fill="#11a37f" />
+      <circle cx="16" cy="16" r="14" stroke="#0f4a3c" strokeWidth="2" fill="none" />
+      <path d="M16 2 V30 M2 16 H30" stroke="#0f4a3c" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="3" fill="#fdfcf9" stroke="#0f4a3c" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -35,10 +35,10 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#fbfcfd",
+          backgroundColor: "#f6f3ec",
           padding: "72px 80px",
-          fontFamily: "sans-serif",
-          color: "#1f3a5f",
+          fontFamily: "serif",
+          color: "#0d201b",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1 }}>
               {SITE.name}
             </div>
-            <div style={{ fontSize: 30, color: "#0f7d74", marginTop: 10 }}>
+            <div style={{ fontSize: 30, color: "#0a6e56", marginTop: 10 }}>
               {SITE.tagline}
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             fontSize: 26,
-            color: "#52617a",
+            color: "#4f5f59",
             lineHeight: 1.3,
           }}
         >

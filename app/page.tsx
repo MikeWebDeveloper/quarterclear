@@ -6,7 +6,7 @@ import { SITE, BUILD_TODAY } from "@/lib/site";
 import { SOURCES, MANDATION_PHASES } from "@/data/mtd";
 import { faqJsonLd, checkerJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { formatLongDate } from "@/lib/mtdEngine";
-import { CheckIcon, InfoIcon } from "@/components/icons";
+import { CheckIcon, InfoIcon, ArrowIcon } from "@/components/icons";
 import VerifiedNote from "@/components/VerifiedNote";
 import AuthorLine from "@/components/AuthorLine";
 
@@ -53,25 +53,70 @@ export default function HomePage() {
       />
 
       <section className="hero">
-        <span className="kicker">Making Tax Digital · Income Tax</span>
-        <h1>Making Tax Digital for Income Tax, made clear</h1>
-        <p className="lead">
-          From <strong>6 April 2026</strong>, many UK sole traders and landlords
-          must keep digital records and send HMRC{" "}
-          <strong>quarterly updates</strong>. Check whether it applies to you,
-          and when — free, and with every fact sourced to GOV.UK.
-        </p>
-        <ul className="trust-strip">
-          <li>
-            <CheckIcon /> Every date &amp; threshold sourced to GOV.UK
-          </li>
-          <li>
-            <CheckIcon /> No sign-up, no data leaves your browser
-          </li>
-          <li>
-            <CheckIcon /> Free — and never steers you to a product
-          </li>
-        </ul>
+        <div className="hero-atmos" aria-hidden="true" />
+        <div className="hero-cols">
+          <div>
+            <span className="kicker rise rise-1">
+              Making Tax Digital · Income Tax
+            </span>
+            <h1 className="rise rise-2">
+              Am I affected by MTD, and{" "}
+              <span className="accent-word">when?</span>
+            </h1>
+            <p className="lead rise rise-3">
+              From <strong>6 April 2026</strong>, many UK sole traders and
+              landlords must keep digital records and send HMRC{" "}
+              <strong>quarterly updates</strong>. Get a clear answer and your
+              exact dates — free, every fact sourced to GOV.UK.
+            </p>
+            <div className="hero-cta rise rise-4">
+              <Link href="/check" className="btn">
+                Check my eligibility <ArrowIcon size={17} />
+              </Link>
+              <Link href="/deadlines" className="btn-secondary">
+                See the deadlines
+              </Link>
+            </div>
+            <ul className="trust-strip rise rise-5">
+              <li>
+                <CheckIcon /> Sourced to GOV.UK
+              </li>
+              <li>
+                <CheckIcon /> No sign-up, nothing leaves your browser
+              </li>
+              <li>
+                <CheckIcon /> Free, with no product pitch
+              </li>
+            </ul>
+          </div>
+
+          <aside className="hero-plate rise rise-3" aria-label="MTD at a glance">
+            <div className="hero-plate-head">
+              <span className="hp-title">MTD for Income Tax · at a glance</span>
+            </div>
+            <ul className="hp-rows">
+              <li>
+                <span className="hp-k">First phase starts</span>
+                <span className="hp-v">
+                  <span className="big">6 Apr 2026</span>
+                  income over £50,000
+                </span>
+              </li>
+              <li>
+                <span className="hp-k">Then £30,000+</span>
+                <span className="hp-v">6 Apr 2027</span>
+              </li>
+              <li>
+                <span className="hp-k">Then £20,000+</span>
+                <span className="hp-v">6 Apr 2028</span>
+              </li>
+              <li>
+                <span className="hp-k">Each year</span>
+                <span className="hp-v">4 updates + 1 final</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
       </section>
 
       <div className="notice">
@@ -131,6 +176,9 @@ export default function HomePage() {
               Enter your gross income and get a clear yes / no / when, with your
               dates.
             </p>
+            <span className="card-arrow" aria-hidden="true">
+              <ArrowIcon size={18} />
+            </span>
           </li>
           <li className="card">
             <Link href="/deadlines">See the quarterly deadlines</Link>
@@ -138,6 +186,9 @@ export default function HomePage() {
               The four update deadlines and the final declaration, year by year,
               on a clear timeline.
             </p>
+            <span className="card-arrow" aria-hidden="true">
+              <ArrowIcon size={18} />
+            </span>
           </li>
         </ul>
       </section>
