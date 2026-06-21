@@ -1,7 +1,12 @@
 /** Canonical origin for the site (no trailing slash). Reads
  * `NEXT_PUBLIC_SITE_URL` so the real domain is picked up the moment Mike sets
  * the env var (sitemap, robots, canonical, OG all follow). Falls back to a
- * placeholder until then — buying/confirming the domain is an owner decision. */
+ * placeholder until then — buying/confirming the domain is an owner decision.
+ *
+ * Preview note: the Vercel project sets
+ * `NEXT_PUBLIC_SITE_URL=https://quarterclear.vercel.app` so preview builds are
+ * self-consistent (canonical + sitemap resolve to the live preview origin).
+ * Swap this to the real domain once it's confirmed — that's an owner decision. */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://quarterclear.example"
 ).replace(/\/+$/, "");
