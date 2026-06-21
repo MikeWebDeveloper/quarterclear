@@ -34,3 +34,6 @@ next-env.d.ts.bak
 # local QA screenshots / playwright output
 .qc-shots/
 .playwright-mcp/
+
+# reminder signup store (local dev only — never committed)
+/.data/

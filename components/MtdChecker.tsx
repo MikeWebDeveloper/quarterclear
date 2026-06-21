@@ -15,6 +15,8 @@ import {
   MinusBadgeIcon,
 } from "@/components/icons";
 import QuarterTimeline from "@/components/QuarterTimeline";
+import SoftwareComparison from "@/components/SoftwareComparison";
+import DeadlineReminder from "@/components/DeadlineReminder";
 
 /** Interactive "do I need MTD for Income Tax?" checker. Runs entirely in the
  *  browser over the offline ruleset — no network call, no data leaves the page.
@@ -173,6 +175,15 @@ export default function MtdChecker({ today }: { today: string }) {
                 Quarterly updates are cumulative summaries (tax-year-to-date),
                 not separate tax returns.
               </p>
+            </>
+          )}
+
+          {/* Max-intent moment: only when there's a real obligation (mandated
+              or upcoming). The "not required" path shows neither block. */}
+          {result.phase && (
+            <>
+              <DeadlineReminder />
+              <SoftwareComparison />
             </>
           )}
         </div>
