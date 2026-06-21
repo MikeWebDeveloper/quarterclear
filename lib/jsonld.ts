@@ -3,8 +3,27 @@
 // restate the same sourced copy shown to the reader. Answer-engine friendly,
 // never fabricated.
 
-import { SITE } from "./site";
+import { SITE, FOUNDER, absoluteUrl } from "./site";
 import { VERIFIED_AT } from "@/data/mtd";
+
+/**
+ * Person node for the named, accountable founder. Factual only — name + the
+ * role on this project. No invented job titles, awards or affiliations. Makes
+ * QuarterClear a site with a real, resolvable author behind it (an E-E-A-T /
+ * AEO signal) rather than a faceless page.
+ */
+export function founderJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: FOUNDER.name,
+    description: FOUNDER.bio,
+    image: absoluteUrl(FOUNDER.photo),
+    email: `mailto:${FOUNDER.email}`,
+    url: absoluteUrl("/about"),
+    worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  };
+}
 
 /**
  * Organization entity node. Top AEO lever: makes QuarterClear a resolvable,
@@ -19,6 +38,8 @@ export function organizationJsonLd() {
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
+    // The named, accountable person behind the project (factual; see FOUNDER).
+    founder: { "@type": "Person", name: FOUNDER.name, url: absoluteUrl("/about") },
     // sameAs: profile URLs are OWNER-GATED placeholders. Fill with The
     // Company's real public profiles before launch; an empty list ships none.
     sameAs: [] as string[],

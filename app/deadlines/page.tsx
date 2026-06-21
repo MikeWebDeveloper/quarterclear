@@ -13,6 +13,7 @@ import {
 import QuarterTimeline from "@/components/QuarterTimeline";
 import { InfoIcon } from "@/components/icons";
 import VerifiedNote from "@/components/VerifiedNote";
+import AuthorLine from "@/components/AuthorLine";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax quarterly update deadlines",
@@ -173,6 +174,8 @@ export default function DeadlinesPage() {
           ))}
         </div>
       </section>
+
+      <AuthorLine />
 
       <p className="source">
         Source:{" "}

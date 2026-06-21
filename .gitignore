@@ -30,3 +30,7 @@ next-env.d.ts.bak
 
 # vercel
 .vercel
+
+# local QA screenshots / playwright output
+.qc-shots/
+.playwright-mcp/

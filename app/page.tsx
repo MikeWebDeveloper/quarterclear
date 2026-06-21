@@ -8,6 +8,7 @@ import { faqJsonLd, checkerJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { formatLongDate } from "@/lib/mtdEngine";
 import { CheckIcon, InfoIcon } from "@/components/icons";
 import VerifiedNote from "@/components/VerifiedNote";
+import AuthorLine from "@/components/AuthorLine";
 
 export const metadata: Metadata = {
   title: "MTD for Income Tax: do you need to comply, and when? — QuarterClear",
@@ -154,6 +155,8 @@ export default function HomePage() {
       </section>
 
       <WaitlistCta />
+
+      <AuthorLine />
 
       <p className="source">
         Sources:{" "}

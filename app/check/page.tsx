@@ -6,6 +6,7 @@ import { SOURCES } from "@/data/mtd";
 import { faqJsonLd, checkerJsonLd, breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { InfoIcon } from "@/components/icons";
 import VerifiedNote from "@/components/VerifiedNote";
+import AuthorLine from "@/components/AuthorLine";
 
 export const metadata: Metadata = {
   title: "Do I need MTD for Income Tax? Free checker",
@@ -84,6 +85,8 @@ export default function CheckPage() {
           ))}
         </div>
       </section>
+
+      <AuthorLine />
 
       <p className="source">
         Source:{" "}

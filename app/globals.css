@@ -1129,3 +1129,98 @@ p {
   border-top: 1px solid var(--line);
   margin: var(--s-7) 0;
 }
+
+/* ----------------------------------------------------- about / author card */
+
+.author-card {
+  display: flex;
+  gap: var(--s-5);
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--s-5);
+}
+.author-photo {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+.author-card .author-name {
+  margin: 0;
+}
+.author-role {
+  margin: 0.1rem 0 var(--s-3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--teal-600);
+  letter-spacing: 0.01em;
+}
+.author-contact {
+  margin-top: var(--s-3);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.author-contact a {
+  color: var(--brand-600);
+}
+@media (max-width: 560px) {
+  .author-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Author/contact line under each tool — names the accountable person. */
+.author-line {
+  font-size: var(--t-sm);
+  color: var(--muted);
+  line-height: 1.55;
+  background: var(--brand-tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s-3) var(--s-4);
+  margin-top: var(--s-6);
+}
+.author-line a {
+  color: var(--brand-600);
+}
+.author-line strong {
+  color: var(--ink-strong);
+}
+
+/* Plain (un-keyed) variant of the facts list used on about/methodology —
+ * a clean bulleted list, not the bordered fact cards. */
+.facts.plain {
+  margin-left: 1.2rem;
+}
+.facts.plain li {
+  display: list-item;
+  list-style: disc;
+  padding: 0.25rem 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.review-status p {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  color: #6f4900;
+  border-radius: var(--r);
+  padding: var(--s-4);
+}
+
+code {
+  font-family: var(--font-num);
+  font-size: 0.9em;
+  background: var(--neutral-soft);
+  border-radius: 5px;
+  padding: 0.05rem 0.35rem;
+}

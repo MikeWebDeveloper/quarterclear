@@ -84,6 +84,8 @@ export default function RootLayout({
                 Check
               </Link>
               <Link href="/deadlines">Deadlines</Link>
+              <Link href="/methodology">Methodology</Link>
+              <Link href="/about">About</Link>
             </nav>
           </div>
         </header>
@@ -114,6 +116,8 @@ export default function RootLayout({
               <Link href="/">Home</Link>
               <Link href="/check">Check if you need MTD</Link>
               <Link href="/deadlines">Quarterly deadlines</Link>
+              <Link href="/methodology">Methodology &amp; sources</Link>
+              <Link href="/about">About &amp; contact</Link>
               <a
                 href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax"
                 rel="nofollow noopener"

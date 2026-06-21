@@ -21,6 +21,22 @@ export const SITE = {
   url: SITE_URL,
 } as const;
 
+/** The named, real person behind QuarterClear. Factual only — no invented
+ * credentials. Used by the /about page, the per-tool author line, and the
+ * Person/Organization JSON-LD so the site is a resolvable, accountable entity
+ * for readers and answer engines. */
+export const FOUNDER = {
+  name: "Mike",
+  /** Public contact for corrections / questions about the sourced facts. */
+  email: "michal.latal@googlemail.com",
+  photo: "/images/mike.webp",
+  bio:
+    "Mike is a developer and the founder of QuarterClear. He built it to make " +
+    "the UK's Making Tax Digital rules and quarterly deadlines clear and " +
+    "current — every threshold and date is taken from the official GOV.UK " +
+    "rules and date-stamped.",
+} as const;
+
 /** A fixed reference "today" for static generation so the server-rendered
  * example answers are stable and reproducible at build time. The interactive
  * checker uses the real today in the browser. */
