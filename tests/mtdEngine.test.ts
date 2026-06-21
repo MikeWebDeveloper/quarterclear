@@ -9,6 +9,9 @@ import {
   STANDARD_QUARTERS,
   CALENDAR_QUARTERS,
   MANDATION_PHASES,
+  checkVerifiedAtFreshness,
+  STALENESS_THRESHOLD_DAYS,
+  VERIFIED_AT,
 } from "../data/mtd.ts";
 
 // --- data integrity (the build-time guards already ran on import) ----------
@@ -76,6 +79,92 @@ test("threshold is strict: exactly £50,000 does NOT cross the £50k phase", () 
   assert.equal(r.phase?.qualifyingIncomeOver, 30000);
 });
 
+// --- BOUNDARY tests: exactly on each threshold, £1 under, £1 over ----------
+// The rule is strict ("income OVER the threshold"): exactly-on does NOT cross.
+// We pin todayIso to 2030-01-01 so all three phases are already mandated; that
+// isolates the income/threshold dimension from the date/timing dimension.
+const AFTER_ALL_PHASES = "2030-01-01";
+
+test("£50k boundary: exactly £50,000 falls to the £30k phase, not £50k", () => {
+  const r = checkObligation({ qualifyingIncome: 50000, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 30000, "exactly £50k is NOT over £50k");
+  assert.equal(r.status, "mandated");
+});
+
+test("£50k boundary: £1 under (£49,999) falls to the £30k phase", () => {
+  const r = checkObligation({ qualifyingIncome: 49999, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 30000);
+});
+
+test("£50k boundary: £1 over (£50,001) crosses into the £50k phase", () => {
+  const r = checkObligation({ qualifyingIncome: 50001, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 50000);
+  assert.equal(r.phase?.mandatedFrom, "2026-04-06");
+});
+
+test("£30k boundary: exactly £30,000 falls to the £20k phase, not £30k", () => {
+  const r = checkObligation({ qualifyingIncome: 30000, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 20000, "exactly £30k is NOT over £30k");
+});
+
+test("£30k boundary: £1 under (£29,999) falls to the £20k phase", () => {
+  const r = checkObligation({ qualifyingIncome: 29999, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 20000);
+});
+
+test("£30k boundary: £1 over (£30,001) crosses into the £30k phase", () => {
+  const r = checkObligation({ qualifyingIncome: 30001, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 30000);
+  assert.equal(r.phase?.mandatedFrom, "2027-04-06");
+});
+
+test("£20k boundary: exactly £20,000 is NOT required (no announced date)", () => {
+  const r = checkObligation({ qualifyingIncome: 20000, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.status, "not-required", "exactly £20k is NOT over £20k → not required");
+  assert.equal(r.phase, null);
+});
+
+test("£20k boundary: £1 under (£19,999) is NOT required", () => {
+  const r = checkObligation({ qualifyingIncome: 19999, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.status, "not-required");
+  assert.equal(r.phase, null);
+});
+
+test("£20k boundary: £1 over (£20,001) crosses into the £20k phase", () => {
+  const r = checkObligation({ qualifyingIncome: 20001, type: "both" }, AFTER_ALL_PHASES);
+  assert.equal(r.phase?.qualifyingIncomeOver, 20000);
+  assert.equal(r.phase?.mandatedFrom, "2028-04-06");
+  assert.equal(r.status, "mandated");
+});
+
+// --- DATE-ROLLOVER tests: status flips upcoming → mandated on mandatedFrom ---
+// The rule is `todayIso >= phase.mandatedFrom`: ON the start date you are
+// mandated; the day before you are upcoming. We use an income that is firmly
+// inside each phase (over that phase's threshold but under the next one up).
+
+test("£50k phase rolls over on 2026-04-06: day before is upcoming, the day itself is mandated", () => {
+  const income = { qualifyingIncome: 60000, type: "both" as const };
+  assert.equal(checkObligation(income, "2026-04-05").status, "upcoming", "day before start");
+  assert.equal(checkObligation(income, "2026-04-06").status, "mandated", "exact start date");
+  assert.equal(checkObligation(income, "2026-04-07").status, "mandated", "day after start");
+});
+
+test("£30k phase rolls over on 2027-04-06", () => {
+  // £40k is over £30k but under £50k, so it maps to the 2027 phase.
+  const income = { qualifyingIncome: 40000, type: "property" as const };
+  assert.equal(checkObligation(income, "2027-04-05").status, "upcoming");
+  assert.equal(checkObligation(income, "2027-04-06").status, "mandated");
+  assert.equal(checkObligation(income, "2027-04-07").status, "mandated");
+});
+
+test("£20k phase rolls over on 2028-04-06", () => {
+  // £25k is over £20k but under £30k, so it maps to the 2028 phase.
+  const income = { qualifyingIncome: 25000, type: "self-employment" as const };
+  assert.equal(checkObligation(income, "2028-04-05").status, "upcoming");
+  assert.equal(checkObligation(income, "2028-04-06").status, "mandated");
+  assert.equal(checkObligation(income, "2028-04-07").status, "mandated");
+});
+
 test("checkObligation rejects negative or non-finite income", () => {
   assert.throws(() => checkObligation({ qualifyingIncome: -1, type: "both" }, "2026-06-20"));
   assert.throws(() =>
@@ -141,4 +230,42 @@ test("deadlines are always one month after the period end (the 7th)", () => {
 test("formatLongDate renders en-GB long form without timezone drift", () => {
   assert.equal(formatLongDate("2026-04-06"), "6 April 2026");
   assert.equal(formatLongDate("2028-01-31"), "31 January 2028");
+});
+
+// --- VERIFIED_AT staleness guard -------------------------------------------
+// The ruleset is YMYL: it must be re-verified against GOV.UK regularly. The
+// freshness checker is pure (caller passes "today"), so we test the boundary
+// at exactly the threshold and one day either side.
+
+test("freshness: same-day verification is fresh (0 days old)", () => {
+  const r = checkVerifiedAtFreshness(VERIFIED_AT);
+  assert.equal(r.ageDays, 0);
+  assert.equal(r.isStale, false);
+});
+
+test("freshness: exactly 90 days old is NOT stale (boundary is strictly >90)", () => {
+  // VERIFIED_AT is 2026-06-20; +90 days = 2026-09-18.
+  const r = checkVerifiedAtFreshness("2026-09-18");
+  assert.equal(r.ageDays, STALENESS_THRESHOLD_DAYS);
+  assert.equal(r.isStale, false, "exactly at the threshold is still fresh");
+});
+
+test("freshness: 91 days old IS stale and the message explains why", () => {
+  const r = checkVerifiedAtFreshness("2026-09-19"); // 91 days after 2026-06-20
+  assert.equal(r.ageDays, STALENESS_THRESHOLD_DAYS + 1);
+  assert.equal(r.isStale, true);
+  assert.match(r.message, /Re-verify/);
+  assert.match(r.message, new RegExp(VERIFIED_AT));
+});
+
+test("freshness: far future (1 year) is stale", () => {
+  const r = checkVerifiedAtFreshness("2027-06-20");
+  assert.equal(r.isStale, true);
+  assert.ok(r.ageDays >= 365);
+});
+
+test("freshness: custom threshold is honoured", () => {
+  // 10 days old with a 5-day threshold → stale; with a 30-day threshold → fresh.
+  assert.equal(checkVerifiedAtFreshness("2026-06-30", 5).isStale, true);
+  assert.equal(checkVerifiedAtFreshness("2026-06-30", 30).isStale, false);
 });

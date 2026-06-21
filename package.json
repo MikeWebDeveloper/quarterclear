@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --import tsx \"tests/**/*.test.ts\""
+    "test": "node --test --import tsx \"tests/**/*.test.ts\"",
+    "check": "npm run test && npm run typecheck && npm run build"
   },
   "dependencies": {
     "next": "^16.2.9",

@@ -211,6 +211,61 @@ function assertPhases(): void {
   }
 }
 
+/**
+ * Staleness check for the sourced ruleset. This is a YMYL tool: GOV.UK can
+ * change thresholds/dates at a Budget, so a ruleset that has not been re-verified
+ * recently is a correctness risk. We WARN (not throw) so a stale build still
+ * works, but the drift is loud in build/CI logs and surfaceable in the UI.
+ *
+ * Returns the number of whole days since VERIFIED_AT, and whether that exceeds
+ * the threshold. Pure + testable: the caller passes "today" so there is no
+ * baked-in clock (mirrors the engine's no-baked-in-now rule).
+ */
+export const STALENESS_THRESHOLD_DAYS = 90;
+
+export interface StalenessResult {
+  ageDays: number;
+  isStale: boolean;
+  verifiedAt: string;
+  message: string;
+}
+
+export function checkVerifiedAtFreshness(
+  todayIso: string,
+  thresholdDays: number = STALENESS_THRESHOLD_DAYS,
+): StalenessResult {
+  const toUtc = (iso: string): number => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  const ageDays = Math.floor((toUtc(todayIso) - toUtc(VERIFIED_AT)) / MS_PER_DAY);
+  const isStale = ageDays > thresholdDays;
+  return {
+    ageDays,
+    isStale,
+    verifiedAt: VERIFIED_AT,
+    message: isStale
+      ? `QuarterClear: ruleset VERIFIED_AT (${VERIFIED_AT}) is ${ageDays} days old ` +
+        `(> ${thresholdDays}). Re-verify thresholds/dates against GOV.UK and bump ` +
+        `VERIFIED_AT before relying on these answers.`
+      : `QuarterClear: ruleset verified ${ageDays} days ago (${VERIFIED_AT}); within ` +
+        `${thresholdDays}-day freshness window.`,
+  };
+}
+
 assertQuarterSet("STANDARD_QUARTERS", STANDARD_QUARTERS);
 assertQuarterSet("CALENDAR_QUARTERS", CALENDAR_QUARTERS);
 assertPhases();
+
+// Build-time staleness warning. Runs whenever this module is imported (build,
+// tests, dev, page render). Uses the real clock here only to emit a log line;
+// the logic itself is the pure, tested checkVerifiedAtFreshness above.
+{
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const freshness = checkVerifiedAtFreshness(todayIso);
+  if (freshness.isStale) {
+    // eslint-disable-next-line no-console
+    console.warn(`⚠️  ${freshness.message}`);
+  }
+}

@@ -1,0 +1,49 @@
+# QuarterClear CI — the correctness net.
+#
+# This is a YMYL (Your Money or Your Life) tool: it tells UK sole traders and
+# landlords whether and when they must comply with Making Tax Digital. A wrong
+# public tax answer, or silent drift in the sourced ruleset, must NOT be able to
+# ship. This workflow runs the full gate on every push and PR:
+#
+#   test  → the pure engine + ruleset unit tests (boundaries, date rollovers,
+#           staleness) must be GREEN.
+#   tsc   → strict TypeScript typecheck (no emit) — types can't drift.
+#   build → next build must succeed (build-time data-integrity guards in
+#           data/mtd.ts throw on impossible rulesets; staleness warns loudly).
+#
+# It does NOT deploy. Going live is an owner decision.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel superseded runs on the same ref to save minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: test · typecheck · build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Single gate: test && tsc && build. If any step fails, the whole job
+      # fails and the wrong answer / drift cannot merge or ship.
+      - name: Correctness gate (test && typecheck && build)
+        run: npm run check
