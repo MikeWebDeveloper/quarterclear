@@ -4,6 +4,7 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { jsonLdScript, websiteJsonLd, organizationJsonLd } from "@/lib/jsonld";
 import ThemeToggle from "@/components/ThemeToggle";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import "./globals.css";
 
 /* ---- Type system (bespoke, distinctive — no Inter, no system stack) ----
@@ -167,6 +168,9 @@ export default function RootLayout({
             </nav>
           </div>
         </footer>
+        {/* Env-gated Umami beacon — inert until NEXT_PUBLIC_UMAMI_* are set at launch.
+            Activating is an OWNER decision (see SiteAnalytics.tsx + CLAUDE.md rule 6). */}
+        <SiteAnalytics />
       </body>
     </html>
   );
