@@ -85,7 +85,7 @@ export default function HomePage() {
                 <CheckIcon /> Nothing leaves your browser
               </li>
               <li>
-                <CheckIcon /> Free · no pitch
+                <CheckIcon /> Free to use
               </li>
             </ul>
           </div>
