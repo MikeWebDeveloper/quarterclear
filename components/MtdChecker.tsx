@@ -15,8 +15,7 @@ import {
   MinusBadgeIcon,
 } from "@/components/icons";
 import QuarterTimeline from "@/components/QuarterTimeline";
-import SoftwareComparison from "@/components/SoftwareComparison";
-import DeadlineReminder from "@/components/DeadlineReminder";
+import Link from "next/link";
 
 /** Interactive "do I need MTD for Income Tax?" checker. Runs entirely in the
  *  browser over the offline ruleset — no network call, no data leaves the page.
@@ -72,14 +71,16 @@ export default function MtdChecker({ today }: { today: string }) {
             <input
               id="income"
               inputMode="numeric"
-              placeholder="e.g. 55000"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="e.g. 55,000"
               value={income}
               onChange={(e) => setIncome(e.target.value)}
               aria-describedby="income-help"
             />
           </div>
           <p id="income-help" className="muted small">
-            Gross income (turnover before expenses), per year — not profit.
+            Gross income (turnover before expenses), per year — not profit. The test is per person: for jointly owned property enter only your share.
           </p>
         </div>
 
@@ -181,10 +182,13 @@ export default function MtdChecker({ today }: { today: string }) {
           {/* Max-intent moment: only when there's a real obligation (mandated
               or upcoming). The "not required" path shows neither block. */}
           {result.phase && (
-            <>
-              <DeadlineReminder />
-              <SoftwareComparison />
-            </>
+            <p className="muted">
+              <a href="/deadlines/ics" download="mtd-deadlines.ics">Download these deadlines as a calendar file</a>
+              {" · "}
+              <Link href="/software">Which MTD software fits you?</Link>
+              {" · "}
+              <Link href="/joint-property-calculator">Own property jointly?</Link>
+            </p>
           )}
         </div>
       )}

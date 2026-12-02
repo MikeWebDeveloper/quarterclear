@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
-import { SITE } from "@/lib/site";
+import { SITE, INDEXABLE } from "@/lib/site";
 import { jsonLdScript, websiteJsonLd, organizationJsonLd } from "@/lib/jsonld";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   metadataBase: new URL(SITE.url),
   alternates: { canonical: "/" },
+  // Previews and local builds are never indexable; only a Vercel production build is.
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -117,7 +119,8 @@ export default function RootLayout({
             </Link>
             <nav className="site-nav" aria-label="Primary">
               <Link href="/deadlines">Deadlines</Link>
-              <Link href="/methodology">Methodology</Link>
+              <Link href="/software">Software</Link>
+              <Link href="/mtd-for-landlords">Landlords</Link>
               <Link href="/about">About</Link>
               <ThemeToggle />
               <Link href="/check" className="nav-cta">
@@ -143,7 +146,8 @@ export default function RootLayout({
                 <strong>Not tax advice.</strong> {SITE.name} provides general
                 information about UK Making Tax Digital for Income Tax, based on
                 published GOV.UK guidance. It does not give tax, legal or
-                financial advice and does not recommend any course of action.
+                financial advice. Our software list is ordered by fit to your
+                answers, never by commission; any affiliate link is marked Ad.
                 Rules and dates can change — always check GOV.UK or a qualified
                 adviser for your situation. We do not collect your email or any
                 data.
@@ -157,6 +161,11 @@ export default function RootLayout({
               <Link href="/">Home</Link>
               <Link href="/check">Check if you need MTD</Link>
               <Link href="/deadlines">Quarterly deadlines</Link>
+              <Link href="/mtd-april-2027">MTD in April 2027 (£30,000)</Link>
+              <Link href="/mtd-for-landlords">MTD for landlords</Link>
+              <Link href="/mtd-for-cis-subcontractors">MTD for CIS subcontractors</Link>
+              <Link href="/joint-property-calculator">Joint property calculator</Link>
+              <Link href="/software">Which MTD software?</Link>
               <Link href="/methodology">Methodology &amp; sources</Link>
               <Link href="/about">About &amp; contact</Link>
               <a
@@ -169,7 +178,8 @@ export default function RootLayout({
           </div>
         </footer>
         {/* Env-gated Umami beacon — inert until NEXT_PUBLIC_UMAMI_* are set at launch.
-            Activating is an OWNER decision (see SiteAnalytics.tsx + CLAUDE.md rule 6). */}
+            Owner APPROVED activation 2026-06-27 (Decision #12): fire first-party Umami
+            at launch via first-party host stats.quarterclear.co.uk (see .env.example). */}
         <SiteAnalytics />
       </body>
     </html>

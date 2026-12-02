@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MtdChecker from "@/components/MtdChecker";
-import WaitlistCta from "@/components/WaitlistCta";
+import ToolsCta from "@/components/ToolsCta";
 import { SITE, BUILD_TODAY } from "@/lib/site";
 import { SOURCES, MANDATION_PHASES } from "@/data/mtd";
 import { faqJsonLd, checkerJsonLd, jsonLdScript } from "@/lib/jsonld";
@@ -82,37 +82,47 @@ export default function HomePage() {
                 <CheckIcon /> Sourced to GOV.UK
               </li>
               <li>
-                <CheckIcon /> No sign-up, nothing leaves your browser
+                <CheckIcon /> Nothing leaves your browser
               </li>
               <li>
-                <CheckIcon /> Free, with no product pitch
+                <CheckIcon /> Free · no pitch
               </li>
             </ul>
           </div>
 
-          <aside className="hero-plate rise rise-3" aria-label="MTD at a glance">
+          {/* Instrument panel: at-a-glance mandation timetable */}
+          <aside className="hero-plate rise rise-3" aria-label="MTD mandation timetable at a glance">
             <div className="hero-plate-head">
-              <span className="hp-title">MTD for Income Tax · at a glance</span>
+              <span className="hp-title">Mandation timetable</span>
+              <span className="hp-live">GOV.UK</span>
             </div>
             <ul className="hp-rows">
               <li>
-                <span className="hp-k">First phase starts</span>
+                <span className="hp-k">Income over £50,000</span>
                 <span className="hp-v">
                   <span className="big">6 Apr 2026</span>
-                  income over £50,000
+                  <span className="sub">First phase · 2026–27</span>
                 </span>
               </li>
               <li>
-                <span className="hp-k">Then £30,000+</span>
-                <span className="hp-v">6 Apr 2027</span>
+                <span className="hp-k">Income over £30,000</span>
+                <span className="hp-v">
+                  <span className="big">6 Apr 2027</span>
+                  <span className="sub">Second phase · 2027–28</span>
+                </span>
               </li>
               <li>
-                <span className="hp-k">Then £20,000+</span>
-                <span className="hp-v">6 Apr 2028</span>
+                <span className="hp-k">Income over £20,000</span>
+                <span className="hp-v">
+                  <span className="big">6 Apr 2028</span>
+                  <span className="sub">Third phase · 2028–29</span>
+                </span>
               </li>
               <li>
-                <span className="hp-k">Each year</span>
-                <span className="hp-v">4 updates + 1 final</span>
+                <span className="hp-k">Each tax year</span>
+                <span className="hp-v">
+                  <span className="tag">4 updates + final</span>
+                </span>
               </li>
             </ul>
           </aside>
@@ -122,9 +132,8 @@ export default function HomePage() {
       <div className="notice">
         <InfoIcon />
         <span>
-          This is general information, <strong>not tax advice</strong>. Rules
-          and dates can change — always confirm on GOV.UK or with a qualified
-          adviser.
+          General information only — <strong>not tax advice</strong>. Rules and
+          dates can change; always confirm on GOV.UK or with a qualified adviser.
         </span>
       </div>
 
@@ -148,6 +157,15 @@ export default function HomePage() {
                 {p.firstTaxYearLabel} tax year), tested against your{" "}
                 {p.assessedFromTaxYear} Self Assessment return.
               </span>
+              <a
+                href={SOURCES.eligibility}
+                rel="nofollow noopener"
+                className="gov-badge"
+                aria-label="Source: GOV.UK eligibility guidance (opens in new tab)"
+                target="_blank"
+              >
+                GOV.UK ↗
+              </a>
             </li>
           ))}
         </ul>
@@ -174,7 +192,7 @@ export default function HomePage() {
             <Link href="/check">Check if it applies to you</Link>
             <p>
               Enter your gross income and get a clear yes / no / when, with your
-              dates.
+              exact quarterly deadlines.
             </p>
             <span className="card-arrow" aria-hidden="true">
               <ArrowIcon size={18} />
@@ -205,7 +223,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <WaitlistCta />
+      <ToolsCta />
 
       <AuthorLine />
 

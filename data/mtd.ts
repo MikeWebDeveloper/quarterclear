@@ -9,7 +9,7 @@
 //    fixed, published one-month-after deadline — it does not guess.
 //  - This is general information, NOT tax advice.
 //
-// Sources (verified 2026-06-20):
+// Sources (re-verified 2026-12-02 against the live GOV.UK pages):
 //  [1] Check if/when you need MTD for Income Tax —
 //      https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax
 //  [2] Send quarterly updates —
@@ -20,6 +20,18 @@
 //      https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax
 
 export const SOURCES = {
+  qualifyingIncome:
+    "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax",
+  exemptions:
+    "https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax",
+  createRecords:
+    "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records",
+  submitReturn:
+    "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return",
+  chooseSoftware:
+    "https://www.gov.uk/guidance/choose-the-right-software-for-making-tax-digital-for-income-tax",
+  findSoftware:
+    "https://www.gov.uk/guidance/find-software-that-works-with-making-tax-digital-for-income-tax",
   eligibility:
     "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
   quarterlyUpdates:
@@ -30,7 +42,7 @@ export const SOURCES = {
     "https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax",
 } as const;
 
-export const VERIFIED_AT = "2026-06-20";
+export const VERIFIED_AT = "2026-12-02";
 
 /**
  * Mandation phases. `qualifyingIncomeOver` is the GROSS combined income from
@@ -49,6 +61,17 @@ export interface MandationPhase {
   assessedFromTaxYear: string;
 }
 
+/**
+ * THE TEST IS PER PERSON, not per household or per property: each individual
+ * sole trader / landlord is tested on their OWN qualifying income. Source: [1],
+ * qualifying-income page ("only your share counts" for jointly owned property).
+ *
+ * Which return is tested (GOV.UK eligibility page, last updated 26 Mar 2026):
+ *  - >£50,000 from 6 Apr 2026: tested on the 2024 to 2025 return (stated).
+ *  - >£30,000 from 6 Apr 2027 and >£20,000 from 6 Apr 2028: the GOV.UK page gives
+ *    the start dates; the tested return (2025 to 2026 / 2026 to 2027) follows the
+ *    same pattern and the project brief, but the page does not spell it out.
+ */
 export const MANDATION_PHASES: MandationPhase[] = [
   {
     qualifyingIncomeOver: 50000,
@@ -60,14 +83,50 @@ export const MANDATION_PHASES: MandationPhase[] = [
     qualifyingIncomeOver: 30000,
     mandatedFrom: "2027-04-06",
     firstTaxYearLabel: "2027 to 2028",
+    // AMBIGUOUS: GOV.UK states the 6 Apr 2027 start and £30,000 but does not
+    // explicitly name the tested return; 2025 to 2026 is the pattern-consistent
+    // reading (and HMRC's own "income over £30,000 in 2025 to 2026" wording).
     assessedFromTaxYear: "2025 to 2026",
   },
   {
     qualifyingIncomeOver: 20000,
     mandatedFrom: "2028-04-06",
     firstTaxYearLabel: "2028 to 2029",
+    // AMBIGUOUS: as above - tested return (2026 to 2027) is inferred, not stated.
     assessedFromTaxYear: "2026 to 2027",
   },
+];
+
+/**
+ * What counts as qualifying income. Source: SOURCES.qualifyingIncome (GOV.UK,
+ * last updated 11 Sep 2026, checked 2026-12-02). Gross, before expenses.
+ */
+export const QUALIFYING_INCOME_COUNTS: readonly string[] = [
+  "Self-employment income: gross turnover, before expenses (not profit).",
+  "Property income: gross rental income, before expenses.",
+  "Jointly owned property: only YOUR share counts.",
+  "Personal self-employment or property income a partnership reports to you.",
+  "UK tax resident: UK and foreign property income and self-employment income.",
+];
+export const QUALIFYING_INCOME_EXCLUDED: readonly string[] = [
+  "Your share of profit from a partnership as an individual partner.",
+  "Employment (PAYE) income, dividends and pensions (including State Pension).",
+  "One-off UK land transactions that are not a continuing source; income from UK REITs and PAIFs.",
+  "Not UK resident: foreign property and self-employment income not declared on your UK return.",
+];
+
+/** Exemptions. Source: SOURCES.exemptions (GOV.UK, last updated 12 Nov 2026,
+ * checked 2026-12-02). The page lists categories; we do not paraphrase the
+ * detail beyond them. */
+export const AUTOMATIC_EXEMPTIONS: readonly string[] = [
+  "Partnerships (for now)",
+  "Qualifying income of £20,000 or less",
+  "No National Insurance number",
+  "Role-based and other exemptions listed by HMRC",
+];
+export const APPLY_FOR_EXEMPTIONS: readonly string[] = [
+  "Digitally excluded (you must apply)",
+  "Other exemptions HMRC lists as requiring an application",
 ];
 
 /** The lowest threshold currently in the published timetable. Below this, there
@@ -154,6 +213,8 @@ export const CALENDAR_QUARTERS: QuarterDef[] = [
  * return that replaces the old Self Assessment return, due by 31 January after
  * the end of the tax year. Source: [3] (final declaration), and the long-
  * standing Self Assessment online deadline of 31 January.
+ * Re-confirmed 2026-12-02: "You must submit your tax return by 31 January after
+ * the end of the relevant tax year." https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return
  */
 export const FINAL_DECLARATION = {
   /** {month, day} relative to the tax year; falls in the NEXT calendar year. */
@@ -192,6 +253,28 @@ function assertQuarterSet(name: string, quarters: QuarterDef[]): void {
 }
 
 function assertPhases(): void {
+  // Pin the published timetable: a typo in a threshold or date must break the build.
+  const expected: Array<[number, string]> = [
+    [50000, "2026-04-06"],
+    [30000, "2027-04-06"],
+    [20000, "2028-04-06"],
+  ];
+  if (MANDATION_PHASES.length !== expected.length) {
+    throw new Error("mtd.ts: expected exactly three mandation phases");
+  }
+  expected.forEach(([t, d], i) => {
+    if (
+      MANDATION_PHASES[i].qualifyingIncomeOver !== t ||
+      MANDATION_PHASES[i].mandatedFrom !== d
+    ) {
+      throw new Error(`mtd.ts: phase ${i} must be >£${t} from ${d} (GOV.UK)`);
+    }
+  });
+  for (const [k, v] of Object.entries(SOURCES)) {
+    if (!v.startsWith("https://www.gov.uk/")) {
+      throw new Error(`mtd.ts: source ${k} must be a GOV.UK URL`);
+    }
+  }
   // Thresholds must descend over time (each phase pulls more people in).
   for (let i = 1; i < MANDATION_PHASES.length; i++) {
     if (

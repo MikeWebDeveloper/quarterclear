@@ -31,9 +31,12 @@ a **non-submitting placeholder** — we collect **no email** yet.
 
 ## Non-negotiables (enforce on all staff)
 
-1. **Not tax advice — and no steering.** Every page + the footer say this is
-   general information, not tax/legal/financial advice, and we never recommend a
-   product or a course of action. This is tax-adjacent: be honest and humble.
+1. **Not tax advice, and honest about ordering.** Every page + the footer say
+   this is general information, not tax/legal/financial advice. The software
+   picker (`/software`) does recommend by FIT to the visitor's answers - never by
+   commission - and says so on the page. Any affiliate link is labelled "Ad"
+   with a disclosure (CAP/ASA). Tracking is OFF by default behind one switch
+   (`NEXT_PUBLIC_AFFILIATE_TRACKING=on`) and needs an approved programme.
 2. **Source every date and threshold.** Nothing about MTD thresholds, dates,
    quarter ends, deadlines or penalties ships without a GOV.UK source in
    `data/mtd.ts` and `RESEARCH.md`. Re-verify against the primary source and bump
@@ -42,8 +45,9 @@ a **non-submitting placeholder** — we collect **no email** yet.
    mandation date — the checker says so rather than guessing a future date.
 4. **No fabricated SEO.** Titles/meta and FAQPage/HowTo JSON-LD restate only
    on-page, sourced facts. No fake reviews, ratings, stats or urgency.
-5. **No email collection / no backend yet.** The waitlist input is disabled and
-   stores nothing. Adding a real backend is an **owner decision**.
+5. **No data capture, no backend.** No email/reminder form exists (the 2a673ff
+   reminder capture was removed for the 2027 relaunch); calendar reminders are a
+   static `.ics` download. Adding any backend or capture is an **owner decision**.
 6. **Local-first & cheap.** Fully static + client-side over the offline ruleset;
    no runtime third-party API. Keeps it ≤£50/mo and privacy-clean (no data
    leaves the browser).

@@ -35,7 +35,7 @@ lib/site.ts            Site constants + static "today"
 app/page.tsx           Explainer landing + checker
 app/check/             Focused checker page
 app/deadlines/         Static schedules + interactive explorer
-components/             MtdChecker, ScheduleExplorer, WaitlistCta (non-submitting)
+components/             MtdChecker, ScheduleExplorer, ToolsCta, SoftwarePicker, JointCalculator
 tests/mtdEngine.test.ts Engine unit tests (node --test via tsx)
 ```
 

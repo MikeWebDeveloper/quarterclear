@@ -6,11 +6,11 @@
 > GOV.UK guidance. A project of The Company.
 
 Not tax advice. QuarterClear gives general information based on GOV.UK guidance;
-it is not tax, legal or financial advice and recommends no product or course of
+it is not tax, legal or financial advice. Our software list is ordered by fit to the visitor's answers, never by commission; affiliate links are marked Ad. Not a course of
 action. Not affiliated with HMRC or GOV.UK. No email or personal data is
 collected; the checker runs entirely in your browser.
 
-Last verified against GOV.UK: 2026-06-20.
+Last verified against GOV.UK: 2026-12-02.
 
 ## What MTD for Income Tax is
 

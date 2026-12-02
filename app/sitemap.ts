@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, INDEXABLE } from "@/lib/site";
 import { VERIFIED_AT } from "@/data/mtd";
 
 // Static sitemap over the three stable, indexed routes (CLAUDE.md §7).
@@ -10,8 +10,23 @@ import { VERIFIED_AT } from "@/data/mtd";
 // are actually re-verified, and matches the dateModified in the JSON-LD.
 // (Inaccurate lastmod makes Google distrust the whole sitemap.)
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Previews must not advertise URLs to crawlers.
+  if (!INDEXABLE) return [];
   const lastModified = VERIFIED_AT;
+  const extra = [
+    ["/mtd-april-2027", 0.9],
+    ["/mtd-for-landlords", 0.9],
+    ["/joint-property-calculator", 0.8],
+    ["/software", 0.8],
+    ["/mtd-for-cis-subcontractors", 0.7],
+  ] as const;
   return [
+    ...extra.map(([path, priority]) => ({
+      url: absoluteUrl(path),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority,
+    })),
     {
       url: absoluteUrl("/"),
       lastModified,

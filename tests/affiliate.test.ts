@@ -4,60 +4,47 @@ import {
   MTD_TOOLS,
   resolveToolUrl,
   anyAffiliateActive,
+  isAffiliateLink,
+  trackingEnabled,
 } from "../lib/affiliate.ts";
 
-// The whole point of these tests: prove the affiliate layer FAILS CLOSED.
-// Until a real affiliate URL is set, every visitor gets the plain product URL
-// with ZERO tracking params. This is the ASA-compliance + neutrality guarantee.
-
-test("there are exactly the four researched MTD tools, in fit order", () => {
-  assert.deepEqual(
-    MTD_TOOLS.map((t) => t.id),
-    ["xero", "quickbooks", "anna", "freshbooks"],
-  );
-});
+// The affiliate layer FAILS CLOSED: plain vendor URL, zero tracking, until the
+// single switch is "on" AND a tool has its own real affiliate URL.
 
 test("every plain product URL is https with NO query/tracking params", () => {
   for (const t of MTD_TOOLS) {
-    assert.match(t.plainUrl, /^https:\/\//, `${t.id} must be https`);
-    assert.ok(
-      !t.plainUrl.includes("?"),
-      `${t.id} plain URL must carry no tracking params: ${t.plainUrl}`,
-    );
+    assert.match(t.plainUrl, /^https:\/\//);
+    assert.ok(!t.plainUrl.includes("?"), `${t.id}: ${t.plainUrl}`);
   }
 });
 
-test("env UNSET → plain URL (fail-closed default)", () => {
+test("switch unset -> plain URL even if an affiliate env is set", () => {
   for (const t of MTD_TOOLS) {
-    assert.equal(resolveToolUrl(t, {}), t.plainUrl);
+    assert.equal(resolveToolUrl(t, { [t.env]: "https://track.example/x?a=1" }), t.plainUrl);
   }
-});
-
-test("env BLANK or whitespace → plain URL (no half-built links)", () => {
-  for (const t of MTD_TOOLS) {
-    assert.equal(resolveToolUrl(t, { [t.env]: "" }), t.plainUrl);
-    assert.equal(resolveToolUrl(t, { [t.env]: "   " }), t.plainUrl);
-  }
-});
-
-test("env JUNK (not an http URL) → plain URL (never trust junk)", () => {
-  const t = MTD_TOOLS[0];
-  assert.equal(resolveToolUrl(t, { [t.env]: "not-a-url" }), t.plainUrl);
-  assert.equal(resolveToolUrl(t, { [t.env]: "ftp://x" }), t.plainUrl);
-  assert.equal(resolveToolUrl(t, { [t.env]: "javascript:alert(1)" }), t.plainUrl);
-});
-
-test("env SET to a real affiliate URL → that URL is used", () => {
-  const t = MTD_TOOLS[0];
-  const aff = "https://track.example/xero?aff=quarterclear";
-  assert.equal(resolveToolUrl(t, { [t.env]: aff }), aff);
-  assert.equal(resolveToolUrl(t, { [t.env]: `  ${aff}  ` }), aff); // trimmed
-});
-
-test("anyAffiliateActive is false with no env, true once one is set", () => {
+  assert.equal(trackingEnabled({}), false);
   assert.equal(anyAffiliateActive({}), false);
-  assert.equal(
-    anyAffiliateActive({ [MTD_TOOLS[2].env]: "https://anna.money/?aff=qc" }),
-    true,
-  );
+});
+
+test("switch must be exactly 'on' (junk values keep tracking OFF)", () => {
+  const t = MTD_TOOLS[0];
+  for (const v of ["", "1", "true", "yes", "off"]) {
+    assert.equal(resolveToolUrl(t, { NEXT_PUBLIC_AFFILIATE_TRACKING: v, [t.env]: "https://track.example/x" }), t.plainUrl);
+  }
+});
+
+test("switch on + real URL -> tracked link and Ad label flag", () => {
+  const t = MTD_TOOLS[0];
+  const env = { NEXT_PUBLIC_AFFILIATE_TRACKING: "on", [t.env]: "  https://track.example/x?aff=qc  " };
+  assert.equal(resolveToolUrl(t, env), "https://track.example/x?aff=qc");
+  assert.equal(isAffiliateLink(t, env), true);
+  assert.equal(anyAffiliateActive(env), true);
+  assert.equal(isAffiliateLink(MTD_TOOLS[1], env), false);
+});
+
+test("switch on + blank/junk env -> plain URL (no half-built links)", () => {
+  const t = MTD_TOOLS[0];
+  for (const v of ["", "   ", "not-a-url", "ftp://x", "javascript:alert(1)"]) {
+    assert.equal(resolveToolUrl(t, { NEXT_PUBLIC_AFFILIATE_TRACKING: "on", [t.env]: v }), t.plainUrl);
+  }
 });

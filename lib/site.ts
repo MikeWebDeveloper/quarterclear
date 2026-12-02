@@ -1,15 +1,19 @@
-/** Canonical origin for the site (no trailing slash). Reads
- * `NEXT_PUBLIC_SITE_URL` so the real domain is picked up the moment Mike sets
- * the env var (sitemap, robots, canonical, OG all follow). Falls back to a
- * placeholder until then — buying/confirming the domain is an owner decision.
- *
- * Preview note: the Vercel project sets
- * `NEXT_PUBLIC_SITE_URL=https://quarterclear.vercel.app` so preview builds are
- * self-consistent (canonical + sitemap resolve to the live preview origin).
- * Swap this to the real domain once it's confirmed — that's an owner decision. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://quarterclear.example"
-).replace(/\/+$/, "");
+/** Canonical origin for the site (no trailing slash). Configurable via
+ * `QC_SITE_URL`; defaults to the planned production domain (NOT yet registered,
+ * so the default is only ever used for canonical/sitemap strings).
+ * Deliberately NOT read from NEXT_PUBLIC_SITE_URL: the Vercel project still has
+ * that pointing at a *.vercel.app host, which would make canonicals point at a
+ * preview. */
+export const SITE_URL = (process.env.QC_SITE_URL || "https://quarterclear.co.uk").replace(
+  /\/+$/,
+  "",
+);
+
+/** Only a real Vercel PRODUCTION build is indexable. Previews, local builds and
+ * anything else are noindex (meta robots, X-Robots-Tag and robots.txt Disallow).
+ * `QC_INDEXABLE=1` is the explicit override for a non-Vercel production host. */
+export const INDEXABLE =
+  process.env.VERCEL_ENV === "production" || process.env.QC_INDEXABLE === "1";
 
 /** Build an absolute URL on the canonical origin from a path (e.g. "/check"). */
 export function absoluteUrl(path = "/"): string {
@@ -45,7 +49,7 @@ export const FOUNDER = {
 /** A fixed reference "today" for static generation so the server-rendered
  * example answers are stable and reproducible at build time. The interactive
  * checker uses the real today in the browser. */
-export const BUILD_TODAY = "2026-06-20";
+export const BUILD_TODAY = "2026-12-02";
 
 /** Tax years we render schedules for statically (the live mandation window). */
 export const SCHEDULE_TAX_YEARS = [2026, 2027, 2028] as const;

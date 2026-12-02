@@ -103,8 +103,9 @@ export default function AboutPage() {
           </li>
           <li>
             <span>
-              This is general information, <strong>not tax advice</strong>, and
-              we never steer you toward a product.
+              This is general information, <strong>not tax advice</strong>. Our
+              software list is ordered by fit to your answers, never by
+              commission, and any affiliate link is marked Ad.
             </span>
           </li>
           <li>

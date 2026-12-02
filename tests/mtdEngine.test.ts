@@ -232,6 +232,12 @@ test("formatLongDate renders en-GB long form without timezone drift", () => {
   assert.equal(formatLongDate("2028-01-31"), "31 January 2028");
 });
 
+/** ISO date `n` days after VERIFIED_AT (so these tests never rot). */
+function plus(n: number): string {
+  const [y, m, d] = VERIFIED_AT.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
 // --- VERIFIED_AT staleness guard -------------------------------------------
 // The ruleset is YMYL: it must be re-verified against GOV.UK regularly. The
 // freshness checker is pure (caller passes "today"), so we test the boundary
@@ -244,14 +250,14 @@ test("freshness: same-day verification is fresh (0 days old)", () => {
 });
 
 test("freshness: exactly 90 days old is NOT stale (boundary is strictly >90)", () => {
-  // VERIFIED_AT is 2026-06-20; +90 days = 2026-09-18.
-  const r = checkVerifiedAtFreshness("2026-09-18");
+  // +90 days after VERIFIED_AT.
+  const r = checkVerifiedAtFreshness(plus(90));
   assert.equal(r.ageDays, STALENESS_THRESHOLD_DAYS);
   assert.equal(r.isStale, false, "exactly at the threshold is still fresh");
 });
 
 test("freshness: 91 days old IS stale and the message explains why", () => {
-  const r = checkVerifiedAtFreshness("2026-09-19"); // 91 days after 2026-06-20
+  const r = checkVerifiedAtFreshness(plus(91)); // 91 days after VERIFIED_AT
   assert.equal(r.ageDays, STALENESS_THRESHOLD_DAYS + 1);
   assert.equal(r.isStale, true);
   assert.match(r.message, /Re-verify/);
@@ -259,13 +265,28 @@ test("freshness: 91 days old IS stale and the message explains why", () => {
 });
 
 test("freshness: far future (1 year) is stale", () => {
-  const r = checkVerifiedAtFreshness("2027-06-20");
+  const r = checkVerifiedAtFreshness(plus(365));
   assert.equal(r.isStale, true);
   assert.ok(r.ageDays >= 365);
 });
 
 test("freshness: custom threshold is honoured", () => {
   // 10 days old with a 5-day threshold → stale; with a 30-day threshold → fresh.
-  assert.equal(checkVerifiedAtFreshness("2026-06-30", 5).isStale, true);
-  assert.equal(checkVerifiedAtFreshness("2026-06-30", 30).isStale, false);
+  assert.equal(checkVerifiedAtFreshness(plus(10), 5).isStale, true);
+  assert.equal(checkVerifiedAtFreshness(plus(10), 30).isStale, false);
+});
+
+// --- relaunch 2027: pinned timetable + sourcing guards ----------------------
+import { SOURCES, MANDATION_PHASES as PHASES } from "../data/mtd.ts";
+
+test("timetable is pinned: >£50k Apr 2026, >£30k Apr 2027, >£20k Apr 2028", () => {
+  assert.deepEqual(
+    PHASES.map((p) => [p.qualifyingIncomeOver, p.mandatedFrom]),
+    [[50000, "2026-04-06"], [30000, "2027-04-06"], [20000, "2028-04-06"]],
+  );
+});
+
+test("every source is a GOV.UK https URL and the ruleset was re-verified for the relaunch", () => {
+  for (const v of Object.values(SOURCES)) assert.match(v, /^https:\/\/www\.gov\.uk\//);
+  assert.ok(VERIFIED_AT >= "2026-12-02");
 });

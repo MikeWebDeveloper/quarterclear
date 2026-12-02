@@ -91,9 +91,9 @@ export default function DeadlinesPage() {
       <div className="notice">
         <InfoIcon />
         <span>
-          General information, <strong>not tax advice</strong>. There are no
-          late-submission penalty points for quarterly updates in the first
-          (2026&nbsp;to&nbsp;2027) tax year, but the deadlines still apply — see{" "}
+          General information, <strong>not tax advice</strong>. GOV.UK
+          says there are no penalty points for late quarterly updates in your
+          first tax year (2026&nbsp;to&nbsp;2027 or 2027&nbsp;to&nbsp;2028), but the deadlines still apply — see{" "}
           <a href={SOURCES.penalties} rel="nofollow">
             GOV.UK penalties guidance
           </a>
@@ -102,6 +102,10 @@ export default function DeadlinesPage() {
       </div>
 
       <section className="section">
+        <p>
+          <a className="btn" href="/deadlines/ics" download="mtd-deadlines.ics">Download all deadlines (.ics)</a>{" "}
+          <span className="muted small">Standard update periods, 2026 to 2027 through 2028 to 2029. Nothing is stored or sent.</span>
+        </p>
         <ScheduleExplorer taxYears={SCHEDULE_TAX_YEARS} />
         <VerifiedNote source={SOURCES.quarterlyUpdates} />
       </section>

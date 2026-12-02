@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, INDEXABLE } from "@/lib/site";
 
-// Allow all crawlers (nothing private here — fully static, no user data) and
-// point them at the sitemap on the canonical origin (NEXT_PUBLIC_SITE_URL).
+// Production (Vercel production build only): allow all, point at the sitemap on
+// the canonical origin. Everything else (previews, local builds): disallow all.
 export default function robots(): MetadataRoute.Robots {
+  if (!INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: { userAgent: "*", allow: "/" },
     sitemap: absoluteUrl("/sitemap.xml"),
