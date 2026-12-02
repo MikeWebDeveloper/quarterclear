@@ -68,9 +68,13 @@ export interface MandationPhase {
  *
  * Which return is tested (GOV.UK eligibility page, last updated 26 Mar 2026):
  *  - >£50,000 from 6 Apr 2026: tested on the 2024 to 2025 return (stated).
- *  - >£30,000 from 6 Apr 2027 and >£20,000 from 6 Apr 2028: the GOV.UK page gives
- *    the start dates; the tested return (2025 to 2026 / 2026 to 2027) follows the
- *    same pattern and the project brief, but the page does not spell it out.
+ *  - >£30,000 from 6 Apr 2027 (tested on 2025 to 2026) and >£20,000 from 6 Apr 2028
+ *    (tested on 2026 to 2027): confirmed 2 Dec 2026 by an independent check against
+ *    GOV.UK: the eligibility page ties £30,000 to "the 2025 to 2026 tax year"; the
+ *    exemptions page says "above £30,000 in 2025 to 2026, you must use [MTD] from
+ *    2027 to 2028"; the policy paper says "over £20,000 in the 2026 to 2027 tax year";
+ *    the qualifying-income page says the figure is based on the Self Assessment
+ *    return from the previous tax year.
  */
 export const MANDATION_PHASES: MandationPhase[] = [
   {
@@ -83,16 +87,14 @@ export const MANDATION_PHASES: MandationPhase[] = [
     qualifyingIncomeOver: 30000,
     mandatedFrom: "2027-04-06",
     firstTaxYearLabel: "2027 to 2028",
-    // AMBIGUOUS: GOV.UK states the 6 Apr 2027 start and £30,000 but does not
-    // explicitly name the tested return; 2025 to 2026 is the pattern-consistent
-    // reading (and HMRC's own "income over £30,000 in 2025 to 2026" wording).
+    // Confirmed 2 Dec 2026: GOV.UK eligibility + exemptions pages (see header note).
     assessedFromTaxYear: "2025 to 2026",
   },
   {
     qualifyingIncomeOver: 20000,
     mandatedFrom: "2028-04-06",
     firstTaxYearLabel: "2028 to 2029",
-    // AMBIGUOUS: as above - tested return (2026 to 2027) is inferred, not stated.
+    // Confirmed 2 Dec 2026: GOV.UK policy paper "over £20,000 in the 2026 to 2027 tax year".
     assessedFromTaxYear: "2026 to 2027",
   },
 ];

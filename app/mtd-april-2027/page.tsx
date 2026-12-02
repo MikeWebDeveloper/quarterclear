@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const FAQ = [
   { q: "Who has to start MTD for Income Tax on 6 April 2027?", a: "Sole traders and landlords registered for Self Assessment whose qualifying income is over £30,000. People over £50,000 started on 6 April 2026, and the threshold falls to £20,000 from 6 April 2028." },
   { q: "Is it £30,000 of profit?", a: "No. It is gross income before expenses: self-employment turnover plus gross property income, and for jointly owned property only your share." },
-  { q: "Are there penalty points for late quarterly updates in the first year?", a: "GOV.UK says that from the 2027 to 2028 tax year there are no penalty points for late quarterly updates in your first tax year. Late tax returns still earn a point." },
+  { q: "Are there penalty points for late quarterly updates in the first year?", a: "GOV.UK says that there are no penalty points for late quarterly updates for your first tax year. Late tax returns still earn a point." },
 ];
 
 export default function Page() {
@@ -85,7 +85,7 @@ export default function Page() {
       </section>
       <section className="section">
         <h2>Software</h2>
-        <p>You need HMRC-recognised software. See our <Link href="/software">picker</Link> or HMRC&rsquo;s finder.</p>
+        <p>You need compatible software. See our <Link href="/software">picker</Link>, then check the product is on <a href={SOURCES.findSoftware} rel="nofollow noopener">HMRC&rsquo;s software finder on GOV.UK</a>.</p>
       </section>
       <section className="section">
         <h2>Common questions</h2>

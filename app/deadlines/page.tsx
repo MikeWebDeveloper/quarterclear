@@ -93,7 +93,7 @@ export default function DeadlinesPage() {
         <span>
           General information, <strong>not tax advice</strong>. GOV.UK
           says there are no penalty points for late quarterly updates in your
-          first tax year (2026&nbsp;to&nbsp;2027 or 2027&nbsp;to&nbsp;2028), but the deadlines still apply — see{" "}
+          first tax year, but the deadlines still apply — see{" "}
           <a href={SOURCES.penalties} rel="nofollow">
             GOV.UK penalties guidance
           </a>

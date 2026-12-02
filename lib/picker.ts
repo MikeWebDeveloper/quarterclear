@@ -30,6 +30,8 @@ export interface Vendor {
   /** Verified permanent free plan covering what the visitor needs. */
   freeSe?: boolean;
   freeProperty?: boolean;
+  /** Free for customers of NatWest Group banks (verified offer); applies when the visitor banks there. */
+  freeWithNatwestGroup?: boolean;
   /** Maximum properties/tenancies a verified (paid or free) entry plan supports; undefined = not stated. */
   entryPlanTenancyLimit?: number;
   /** Rough entry paid price per month, GBP ex VAT, verified; undefined if not verified. */
@@ -54,7 +56,7 @@ export const VENDORS: readonly Vendor[] = [
     entryPricePm: 5,
     fullAccounting: false,
     notes: [
-      "Sole Trader Free: MTD Income Tax quarterly updates and year-end filing, CIS subcontractor support, no transaction limits; no bank feeds or invoicing on the free plan.",
+      "Sole Trader Free (for sole traders who are not VAT registered): MTD Income Tax quarterly updates and year-end filing, CIS subcontractor support, no transaction limits; no bank feeds or invoicing on the free plan. VAT-registered sole traders need a paid plan.",
       "Property Free: one property or grouped properties, MTD quarterly updates and year-end filing; no bank feeds, no per-property profit tracking across several properties.",
       "Paid entry plans (Sole Trader, Property) are listed at £5 a month ex VAT.",
     ],
@@ -66,11 +68,13 @@ export const VENDORS: readonly Vendor[] = [
     se: false,
     property: true,
     entryPlanTenancyLimit: 4,
-    entryPricePm: 7.99,
+    // Undiscounted page price; the £7.99 is a promotional 60%-off-for-2-years price, so it is
+    // deliberately NOT counted as an entry plan at or under £10 for the low-budget answer.
+    entryPricePm: 19.97,
     fullAccounting: false,
     notes: [
       "Landlord-only. Page says every plan includes full MTD functionality; two-week free trial; no permanent free plan listed.",
-      "Starter plan £7.99 a month (ex VAT) for up to 4 tenancies; larger plans allow 10, 15 or 25 tenancies.",
+      "Starter plan (up to 4 tenancies): £7.99 a month on the 60%-off offer for 2 years (the page also shows £19.97; checked 2 December 2026), so confirm the price you will actually pay. Larger plans allow 10, 15 or 25 tenancies.",
       "Joint ownership is not addressed on the pricing page - ask them before relying on it.",
     ],
     source: "https://landlordvision.co.uk/pricing.html",
@@ -106,15 +110,16 @@ export const VENDORS: readonly Vendor[] = [
   {
     id: "freeagent",
     name: "FreeAgent",
-    se: "unverified",
-    property: "unverified",
+    se: true,
+    property: true,
+    freeWithNatwestGroup: true,
     fullAccounting: true,
-    notes: [],
-    unverifiedNotes: [
-      "We could not read FreeAgent's UK pricing page on 2 December 2026 (it served a US page), so we do not state its price, its MTD for Income Tax coverage or its free offers.",
-      "FreeAgent has been offered free to some NatWest, RBS, Ulster Bank and Mettle business customers; we have NOT verified that offer or whether it still runs. Ask your bank.",
+    notes: [
+      "Free if you hold a business current account with NatWest, Royal Bank of Scotland or Ulster Bank (while you keep the account), or Mettle by NatWest (at least one transaction a month). One free account per bank account; optional add-ons may be chargeable (FreeAgent, checked 2 December 2026).",
+      "Banking elsewhere: FreeAgent lists a 30-day free trial then 50% off your first six months; we have not verified the ongoing price.",
+      "FreeAgent says you need a separate account for each income stream, so self-employment plus property means two accounts. It says it is on HMRC's list for MTD for Income Tax: check it there.",
     ],
-    source: "https://www.freeagent.com/",
+    source: "https://www.freeagent.com/pricing/free-accounting-software/",
   },
   {
     id: "sage",
@@ -165,15 +170,16 @@ export function rankVendors(a: PickerAnswers): Ranked[] {
     }
 
     // Budget.
-    const freeCovers = (!needSe || !!v.freeSe) && (!needProp || !!v.freeProperty);
+    const natwestFree = !!v.freeWithNatwestGroup && a.bank === "natwest-group";
+    const freeCovers = natwestFree || ((!needSe || !!v.freeSe) && (!needProp || !!v.freeProperty));
     if (a.budget === "free") {
       if (!freeCovers) continue; // only permanent free plans fit "free only"
       score += 30;
-      reasons.push("Has a permanent free plan covering what you do.");
+      reasons.push(natwestFree ? "Free with your NatWest Group business account." : "Has a permanent free plan covering what you do.");
     } else if (a.budget === "low") {
       if (freeCovers) {
         score += 25;
-        reasons.push("Free plan covers what you do.");
+        reasons.push(natwestFree ? "Free with your NatWest Group business account." : "Free plan covers what you do.");
       } else if (v.entryPricePm !== undefined && v.entryPricePm <= 10) {
         score += 20;
         reasons.push(`Entry plan listed at £${v.entryPricePm} a month (ex VAT).`);
@@ -232,7 +238,8 @@ export function rankVendors(a: PickerAnswers): Ranked[] {
       cautions.push("You said you use a spreadsheet: these are not bridging tools. Use HMRC's finder to look for bridging software.");
     }
 
-    // Bank: only mentioned as a pointer for FreeAgent (unverified), never scored.
+    if (v.id === "freeagent" && a.needs === "both") cautions.push("Self-employment and property need two separate FreeAgent accounts.");
+
     out.push({ vendor: v, score, reasons, cautions, unverified: false });
   }
 

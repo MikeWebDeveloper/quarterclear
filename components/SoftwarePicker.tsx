@@ -77,8 +77,8 @@ export default function SoftwarePicker({ links }: { links: LinkMap }) {
 
       {a.bank === "natwest-group" && (
         <p className="calc-detail">
-          Banks sometimes bundle accounting software for business customers. We
-          have not verified any current bank offer, so ask your bank before you pay for anything.
+          NatWest Group banks bundle FreeAgent for business customers (verified on FreeAgent&rsquo;s site, 2 December 2026).
+          Ask your bank to confirm your account qualifies before you rely on it.
         </p>
       )}
 

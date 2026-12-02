@@ -23,9 +23,9 @@ test("three properties, low budget: Landlord Vision ranks above Xero", () => {
 
 test("unverified vendors are never scored: shown last with a caveat", () => {
   const r = rankVendors({ ...A, budget: "any", style: "full" });
-  const last = r.slice(-2);
+  const last = r.slice(-1);
   assert.ok(last.every((x) => x.unverified && x.cautions.length > 0));
-  assert.ok(r.slice(0, -2).every((x) => !x.unverified));
+  assert.ok(r.slice(0, -1).every((x) => !x.unverified));
 });
 
 test("ordering is deterministic and independent of the affiliate module", () => {
@@ -36,4 +36,16 @@ test("ordering is deterministic and independent of the affiliate module", () => 
 
 test("every verified vendor carries a https source URL", () => {
   for (const v of VENDORS) assert.match(v.source, /^https:\/\//);
+});
+
+test("Landlord Vision promotional price does not count as an entry plan at or under 10 pounds", () => {
+  const lv = VENDORS.find((v) => v.id === "landlordvision")!;
+  assert.ok((lv.entryPricePm ?? 99) > 10);
+  const r = rankVendors({ ...A, budget: "low", properties: "few" }).find((x) => x.vendor.id === "landlordvision")!;
+  assert.ok(!r.reasons.some((t) => /Entry plan listed at/.test(t)));
+});
+
+test("FreeAgent is free-only eligible only for NatWest Group banking", () => {
+  assert.ok(!names({ ...A, needs: "self-employment", bank: "other" }).includes("freeagent"));
+  assert.ok(names({ ...A, needs: "self-employment", bank: "natwest-group" }).includes("freeagent"));
 });

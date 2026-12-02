@@ -47,7 +47,8 @@ export default function Page() {
         <p>
           <strong>What we could not confirm:</strong> GOV.UK&rsquo;s qualifying income page does not mention CIS, so we cannot
           say from it whether the figure tested is before or after deductions. If you are close to a threshold, ask HMRC or an
-          adviser. Registering as a subcontractor and gross payment status are separate:{" "}
+          adviser. For context only: on Self Assessment, GOV.UK has you report your pay before deductions and record the deductions
+          separately, but that guidance does not say how the MTD threshold test treats them. Registering as a subcontractor and gross payment status are separate:{" "}
           <a href={CIS_GOV} rel="nofollow noopener">GOV.UK: what you must do as a CIS subcontractor</a>.
         </p>
       </section>

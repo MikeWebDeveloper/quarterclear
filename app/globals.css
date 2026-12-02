@@ -873,10 +873,19 @@ p {
 @media (min-width: 560px) {
   .calc-grid {
     grid-template-columns: 1fr 1fr;
-    align-items: end;
+    row-gap: 0;
+    column-gap: var(--s-4);
   }
+  /* Each field spans label / input / help rows of the shared grid, so the
+     inputs line up across the two columns whatever the label length. */
   .calc-grid .field {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
     margin-bottom: 0;
+    padding-bottom: var(--s-4);
   }
 }
 

@@ -38,7 +38,7 @@ export default function SoftwarePage() {
           This is general information, not a recommendation or tax advice. The
           list is not exhaustive: HMRC&rsquo;s own{" "}
           <a href={SOURCES.findSoftware} rel="nofollow noopener">software finder</a>{" "}
-          lists every recognised product.
+          lists the products that have been through HMRC&rsquo;s recognition process. Check any product we show is on it before you pay.
         </p>
       </div>
       <section className="section">
