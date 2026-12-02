@@ -168,6 +168,8 @@ export default function RootLayout({
               <Link href="/software">Which MTD software?</Link>
               <Link href="/methodology">Methodology &amp; sources</Link>
               <Link href="/about">About &amp; contact</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/affiliate-disclosure">Affiliate disclosure</Link>
               <a
                 href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax"
                 rel="nofollow noopener"

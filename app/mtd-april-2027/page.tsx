@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const FAQ = [
   { q: "Who has to start MTD for Income Tax on 6 April 2027?", a: "Sole traders and landlords registered for Self Assessment whose qualifying income is over £30,000. People over £50,000 started on 6 April 2026, and the threshold falls to £20,000 from 6 April 2028." },
   { q: "Is it £30,000 of profit?", a: "No. It is gross income before expenses: self-employment turnover plus gross property income, and for jointly owned property only your share." },
-  { q: "Are there penalty points for late quarterly updates in the first year?", a: "GOV.UK says that there are no penalty points for late quarterly updates for your first tax year. Late tax returns still earn a point." },
+  { q: "Are there penalty points for late quarterly updates in your first tax year?", a: "GOV.UK says that there are no penalty points for late quarterly updates for your first tax year. Late tax returns still earn a point." },
 ];
 
 export default function Page() {

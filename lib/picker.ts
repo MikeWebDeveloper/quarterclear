@@ -56,7 +56,8 @@ export const VENDORS: readonly Vendor[] = [
     entryPricePm: 5,
     fullAccounting: false,
     notes: [
-      "Sole Trader Free (for sole traders who are not VAT registered): MTD Income Tax quarterly updates and year-end filing, CIS subcontractor support, no transaction limits; no bank feeds or invoicing on the free plan. VAT-registered sole traders need a paid plan.",
+      "VAT registered? The free Sole Trader plan is only for sole traders who are NOT VAT registered. Clear Books' own plan finder points VAT-registered sole traders to Sole Trader Plus at £15 a month (prices shown ex VAT).",
+      "Sole Trader Free (not VAT registered): MTD Income Tax quarterly updates and year-end filing, CIS subcontractor support, no transaction limits; no bank feeds or invoicing on the free plan.",
       "Property Free: one property or grouped properties, MTD quarterly updates and year-end filing; no bank feeds, no per-property profit tracking across several properties.",
       "Paid entry plans (Sole Trader, Property) are listed at £5 a month ex VAT.",
     ],

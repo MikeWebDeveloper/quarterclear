@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/joint-property-calculator", 0.8],
     ["/software", 0.8],
     ["/mtd-for-cis-subcontractors", 0.7],
+    ["/privacy", 0.3],
+    ["/affiliate-disclosure", 0.3],
   ] as const;
   return [
     ...extra.map(([path, priority]) => ({

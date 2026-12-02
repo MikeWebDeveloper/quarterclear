@@ -49,3 +49,8 @@ test("FreeAgent is free-only eligible only for NatWest Group banking", () => {
   assert.ok(!names({ ...A, needs: "self-employment", bank: "other" }).includes("freeagent"));
   assert.ok(names({ ...A, needs: "self-employment", bank: "natwest-group" }).includes("freeagent"));
 });
+
+test("Clear Books card carries an explicit VAT-registered caveat", () => {
+  const cb = VENDORS.find((v) => v.id === "clearbooks")!;
+  assert.ok(cb.notes.some((n) => /VAT.registered/i.test(n) && /Sole Trader Plus/.test(n)));
+});

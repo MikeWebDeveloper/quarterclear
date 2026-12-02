@@ -114,6 +114,8 @@ export const QUALIFYING_INCOME_EXCLUDED: readonly string[] = [
   "Your share of profit from a partnership as an individual partner.",
   "Employment (PAYE) income, dividends and pensions (including State Pension).",
   "One-off UK land transactions that are not a continuing source; income from UK REITs and PAIFs.",
+  "Transition profits (basis period reform) assessed in 2024-25 and the next 4 tax years.",
+  "Qualifying care relief, if you are a carer such as a foster carer or kinship carer. Read the exemptions guidance too.",
   "Not UK resident: foreign property and self-employment income not declared on your UK return.",
 ];
 
